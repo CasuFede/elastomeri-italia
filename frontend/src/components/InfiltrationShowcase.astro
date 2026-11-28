@@ -27,7 +27,7 @@ const scenari = [
                     <span>Guarda come li risolviamo alla radice.</span>
                 </h2>
                 <p class="inf-header-sub">
-                    Esplora i 3 scenari reali — <strong>tetti e balconi</strong>, <strong>capannoni industriali</strong> e <strong>pavimentazioni per palestre</strong>: scorri gli esempi con le frecce e segui ogni fase dalla prima infiltrazione al risultato finale.
+                    Esplora i 3 scenari reali — <strong>tetti e balconi</strong>, <strong>capannoni industriali</strong> e <strong>pavimentazioni per palestre</strong>: scegli lo scenario e scorri le 6 fasi con le frecce dalla prima infiltrazione al risultato finale.
                 </p>
             </div>
         </div>
@@ -94,22 +94,22 @@ const scenari = [
             </div>
 
             <div class="inf-carousel-wrap">
-                <!-- Frecce laterali di scorrimento orizzontale tra gli esempi -->
+                <!-- Frecce laterali per avanzare / tornare tra le 6 fasi dell'animazione (01 -> 06) -->
                 <button
                     type="button"
                     class="inf-slide-arrow inf-slide-arrow--prev"
-                    id="inf-scenario-prev"
-                    aria-label="Esempio precedente"
-                    title="Esempio precedente"
+                    id="inf-phase-prev"
+                    aria-label="Fase precedente"
+                    title="Fase precedente"
                 >
                     <span aria-hidden="true">←</span>
                 </button>
                 <button
                     type="button"
                     class="inf-slide-arrow inf-slide-arrow--next"
-                    id="inf-scenario-next"
-                    aria-label="Prossimo esempio"
-                    title="Scorri al prossimo esempio"
+                    id="inf-phase-next"
+                    aria-label="Fase successiva"
+                    title="Fase successiva"
                 >
                     <span aria-hidden="true">→</span>
                 </button>
@@ -1433,8 +1433,8 @@ const scenari = [
         const viewport = document.getElementById('inf-carousel-viewport');
         const slides = Array.from(card.querySelectorAll<HTMLElement>('[data-scenario-slide]'));
         const scenarioTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-scenario-tab]'));
-        const scenarioPrevBtn = document.getElementById('inf-scenario-prev');
-        const scenarioNextBtn = document.getElementById('inf-scenario-next');
+        const phasePrevBtn = document.getElementById('inf-phase-prev');
+        const phaseNextBtn = document.getElementById('inf-phase-next');
         const nextExamplePill = document.getElementById('inf-next-example-pill');
         const nextExampleName = document.getElementById('inf-next-example-name');
 
@@ -1550,14 +1550,14 @@ const scenari = [
             });
         });
 
-        // Frecce laterali e pulsante "Prossimo esempio" (scorrimento orizzontale fluido)
-        scenarioPrevBtn?.addEventListener('click', () => {
-            setScenario(currentScenario - 1);
+        // Frecce laterali: scorrono gli stadi dell'animazione (01 -> 02 -> 03 -> 04 -> 05 -> 06)
+        phasePrevBtn?.addEventListener('click', () => {
+            setPhase(currentPhase - 1, true);
             ensureLoop();
         });
 
-        scenarioNextBtn?.addEventListener('click', () => {
-            setScenario(currentScenario + 1);
+        phaseNextBtn?.addEventListener('click', () => {
+            setPhase(currentPhase + 1, true);
             ensureLoop();
         });
 
