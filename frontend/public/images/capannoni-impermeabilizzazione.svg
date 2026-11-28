@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" fill="none">
+    <defs>
+        <pattern id="capGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+            <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.7" opacity="0.65" />
+        </pattern>
+        <pattern id="capSteel" width="20" height="12" patternUnits="userSpaceOnUse">
+            <rect width="20" height="12" fill="#E2E8F0" />
+            <path d="M 0 10 L 5 2 H 15 L 20 10" fill="none" stroke="#94A3B8" stroke-width="1.2" />
+        </pattern>
+        <radialGradient id="capBgGlow" cx="55%" cy="46%" r="54%">
+            <stop offset="0%" stop-color="#0071E3" stop-opacity="0.055" />
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+        </radialGradient>
+        <clipPath id="capLoupeClip">
+            <circle cx="662" cy="126" r="56" />
+        </clipPath>
+        <filter id="capShadow" x="-14%" y="-14%" width="128%" height="134%">
+            <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0F172A" flood-opacity="0.10" />
+        </filter>
+    </defs>
+
+    <rect width="800" height="500" fill="#FFFFFF" />
+    <rect width="800" height="500" fill="url(#capBgGlow)" />
+    <rect width="800" height="500" fill="url(#capGrid)" />
+
+    <!-- =================================================================
+         SEZIONE ARCHITETTONICA: CAPANNONE INDUSTRIALE — COPERTURA CONTINUA
+         ================================================================= -->
+    <g>
+        <!-- Pilastri perimetrali c.a. -->
+        <rect x="64" y="248" width="38" height="212" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8" />
+        <rect x="698" y="248" width="38" height="212" fill="#E2E8F0" stroke="#64748B" stroke-width="1.8" />
+
+        <!-- Area interna capannone asciutta (macchinari & scaffalature) -->
+        <rect x="102" y="274" width="596" height="186" fill="#F8FAFC" />
+        <!-- Trave reticolare / capriata metallica -->
+        <path d="M 102 276 L 400 226 L 698 276" fill="none" stroke="#94A3B8" stroke-width="3.5" stroke-linejoin="round" />
+        <line x1="102" y1="276" x2="698" y2="276" stroke="#94A3B8" stroke-width="2.5" />
+        <g stroke="#CBD5E1" stroke-width="1.8">
+            <line x1="200" y1="276" x2="200" y2="260" />
+            <line x1="300" y1="276" x2="300" y2="243" />
+            <line x1="400" y1="276" x2="400" y2="226" />
+            <line x1="500" y1="276" x2="500" y2="243" />
+            <line x1="600" y1="276" x2="600" y2="260" />
+            <line x1="200" y1="276" x2="300" y2="243" />
+            <line x1="300" y1="276" x2="400" y2="226" />
+            <line x1="500" y1="276" x2="400" y2="226" />
+            <line x1="600" y1="276" x2="500" y2="243" />
+        </g>
+
+        <!-- Scaffalature & area produttiva protetta -->
+        <g opacity="0.85">
+            <rect x="148" y="348" width="134" height="92" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+            <line x1="148" y1="378" x2="282" y2="378" stroke="#CBD5E1" stroke-width="1.4" />
+            <line x1="148" y1="408" x2="282" y2="408" stroke="#CBD5E1" stroke-width="1.4" />
+            <rect x="160" y="356" width="32" height="18" rx="2" fill="#E2E8F0" />
+            <rect x="200" y="356" width="44" height="18" rx="2" fill="#CBD5E1" />
+            <rect x="160" y="386" width="48" height="18" rx="2" fill="#CBD5E1" />
+            <rect x="218" y="386" width="38" height="18" rx="2" fill="#E2E8F0" />
+
+            <rect x="520" y="356" width="132" height="84" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+            <rect x="536" y="372" width="42" height="34" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2" />
+            <rect x="590" y="372" width="46" height="50" rx="4" fill="#E2E8F0" />
+        </g>
+
+        <!-- Pavimento industriale capannone -->
+        <rect x="64" y="440" width="672" height="24" fill="#CBD5E1" stroke="#64748B" stroke-width="1.6" />
+        <text x="400" y="426" text-anchor="middle" fill="#334155" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="0.04em">IMPIANTI E MERCI PROTETTI · ZERO FERMO PRODUZIONE</text>
+
+        <!-- Lamiera grecata / vecchia guaina copertura a due falde -->
+        <path d="M 60 256 L 400 198 L 740 256 L 740 272 L 400 214 L 60 272 Z" fill="url(#capSteel)" stroke="#64748B" stroke-width="1.8" stroke-linejoin="round" />
+
+        <!-- Lucernario / cupola zenitale al colmo -->
+        <path d="M 356 206 L 368 178 H 432 L 444 206 Z" fill="#DBEAFE" stroke="#3B82F6" stroke-width="2" stroke-linejoin="round" />
+        <line x1="400" y1="178" x2="400" y2="206" stroke="#60A5FA" stroke-width="1.4" />
+
+        <!-- Canali di gronda laterali -->
+        <rect x="44" y="256" width="26" height="22" rx="3" fill="#EFF6FF" stroke="#0071E3" stroke-width="1.8" />
+        <rect x="730" y="256" width="26" height="22" rx="3" fill="#EFF6FF" stroke="#0071E3" stroke-width="1.8" />
+
+        <!-- =================================================================
+             CORAZZA CONTINUA POLIUREA / BITUMINOSO ARMATO REMAT SENZA GIUNTI
+             ================================================================= -->
+        <!-- Primer / base adesiva (#7DD3FC) -->
+        <path d="M 52 262 L 60 254 L 360 203 L 360 191 M 440 191 L 440 203 L 740 254 L 748 262" fill="none" stroke="#7DD3FC" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+        <!-- Membrana monolitica continua (#0071E3) -->
+        <path d="M 52 260 L 60 252 L 360 201 L 360 191 M 440 191 L 440 201 L 740 252 L 748 260" fill="none" stroke="#0071E3" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+        <!-- Topcoat riflettente UV -->
+        <path d="M 62 249.5 L 358 199 M 442 199 L 738 249.5" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" />
+
+        <!-- Pioggia e scorrimento verso le gronde -->
+        <g stroke="#0071E3" stroke-width="2" stroke-linecap="round">
+            <line x1="210" y1="172" x2="202" y2="192" opacity="0.6" />
+            <line x1="286" y1="162" x2="278" y2="182" opacity="0.6" />
+            <line x1="518" y1="168" x2="510" y2="188" opacity="0.6" />
+            <path d="M 294 202 L 156 226" stroke-dasharray="6 4" />
+            <polygon points="142,229 158,219 160,232" fill="#0071E3" stroke="none" />
+            <path d="M 506 202 L 644 226" stroke-dasharray="6 4" />
+            <polygon points="658,229 640,232 642,219" fill="#0071E3" stroke="none" />
+        </g>
+    </g>
+
+    <!-- =================================================================
+         CALLOUT PULITI + LENTE STRATIGRAFICA
+         ================================================================= -->
+    <g font-family="Inter, system-ui, sans-serif">
+        <!-- Pill Lucernario sigillato -->
+        <line x1="400" y1="158" x2="400" y2="176" stroke="#0071E3" stroke-width="1.4" stroke-dasharray="3 2" />
+        <g filter="url(#capShadow)">
+            <rect x="318" y="114" width="164" height="44" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.2" />
+            <text x="400" y="133" text-anchor="middle" fill="#0064CC" font-size="9.5" font-weight="800">LUCERNARI &amp; BULLONI</text>
+            <text x="400" y="149" text-anchor="middle" fill="#1D1D1F" font-size="11.5" font-weight="700">Incapsulamento continuo</text>
+        </g>
+
+        <!-- Pill centrale membrana -->
+        <g filter="url(#capShadow)">
+            <rect x="272" y="294" width="256" height="32" rx="16" fill="#0071E3" />
+            <text x="400" y="314" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800" letter-spacing="0.03em">POLIUREA O REMAT · 1.000 m²/GIORNO</text>
+        </g>
+
+        <!-- Pill Gronda -->
+        <g filter="url(#capShadow)">
+            <rect x="606" y="286" width="166" height="44" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.2" />
+            <text x="689" y="305" text-anchor="middle" fill="#0064CC" font-size="9.5" font-weight="800">GRONDE E CONVERSE</text>
+            <text x="689" y="321" text-anchor="middle" fill="#1D1D1F" font-size="11" font-weight="700">Zero sormonti aperti</text>
+        </g>
+
+        <!-- Lente Stratigrafia -->
+        <line x1="612" y1="154" x2="544" y2="216" stroke="#0071E3" stroke-width="1.5" stroke-dasharray="4 3" />
+        <g filter="url(#capShadow)">
+            <circle cx="662" cy="126" r="60" fill="#FFFFFF" stroke="#161D2E" stroke-width="2.8" />
+            <g clip-path="url(#capLoupeClip)">
+                <rect x="602" y="66" width="120" height="28" fill="#F8FAFC" />
+                <rect x="602" y="94" width="120" height="9" fill="#38BDF8" />
+                <rect x="602" y="103" width="120" height="22" fill="#0071E3" />
+                <rect x="602" y="125" width="120" height="10" fill="#7DD3FC" />
+                <rect x="602" y="135" width="120" height="52" fill="#64748B" />
+                <text x="662" y="118" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="800">Membrana 2–3 mm</text>
+                <text x="662" y="156" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700">Lamiera / Guaina</text>
+            </g>
+            <circle cx="662" cy="126" r="56" fill="none" stroke="#0071E3" stroke-width="1.4" opacity="0.35" />
+        </g>
+        <text x="662" y="202" text-anchor="middle" fill="#1D1D1F" font-size="10.5" font-weight="800">ZERO FIAMMA LIBERA</text>
+
+        <!-- Card Header Principale -->
+        <g transform="translate(28, 22)" filter="url(#capShadow)">
+            <rect width="388" height="104" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.3" />
+            <rect x="18" y="16" width="194" height="22" rx="11" fill="#E8F2FC" />
+            <text x="115" y="31" text-anchor="middle" fill="#0064CC" font-size="10.5" font-weight="800" letter-spacing="0.08em">03 · CAPANNONI INDUSTRIALI</text>
+            <text x="18" y="65" fill="#1D1D1F" font-size="20" font-weight="800">Coperture Industriali &amp; Shed</text>
+            <text x="18" y="88" fill="#52525B" font-size="13" font-weight="600">Sovracopertura continua su lamiere e vecchie guaine</text>
+        </g>
+
+        <!-- Badge verde Prestazioni -->
+        <g transform="translate(432, 22)" filter="url(#capShadow)">
+            <rect width="152" height="104" rx="16" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="1.3" />
+            <text x="76" y="42" text-anchor="middle" fill="#166534" font-size="10.5" font-weight="800" letter-spacing="0.06em">PRODUTTIVITÀ</text>
+            <text x="76" y="74" text-anchor="middle" fill="#15803D" font-size="22" font-weight="800">1.000 m²/g</text>
+            <text x="76" y="93" text-anchor="middle" fill="#166534" font-size="11" font-weight="700">✓ Zero fermo lavori</text>
+        </g>
+    </g>
+</svg>

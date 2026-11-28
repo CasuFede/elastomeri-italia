@@ -770,7 +770,23 @@
     color: #1D1D1F;
 }
 
-/* --- Persistent Redirect Strip to Servizi (/fondazioni) --- */
+.inf-shared-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.inf-slide[aria-hidden="true"] * {
+    animation-play-state: paused !important;
+}
+
+.inf-mobile-phase-nav {
+    display: none;
+}
+
+/* --- Persistent Redirect Strip to Servizi (/servizi) --- */
 .inf-cta-strip {
     display: flex;
     flex-wrap: wrap;
@@ -889,6 +905,51 @@
 
     .inf-slide-arrow {
         display: none;
+    }
+
+    .inf-mobile-phase-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 10px 12px 12px;
+        border-top: 1px solid #E5E7EB;
+        background: #F5F5F7;
+    }
+
+    .inf-mobile-phase-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        min-height: 38px;
+        padding: 7px 11px;
+        border-radius: 999px;
+        border: 1px solid #D2D2D7;
+        background: #FFFFFF;
+        color: #1D1D1F;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: border-color .16s ease, color .16s ease, background-color .16s ease;
+    }
+
+    .inf-mobile-phase-btn:active,
+    .inf-mobile-phase-btn:hover {
+        border-color: #0071E3;
+        color: #0064CC;
+        background: #E8F2FC;
+    }
+
+    .inf-mobile-phase-indicator {
+        font-size: 11.5px;
+        font-weight: 800;
+        letter-spacing: .03em;
+        color: #52525B;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
     }
 
     .inf-panel-title {

@@ -123,6 +123,8 @@ async def remove_api_prefix_and_security(request: Request, call_next: Any) -> Re
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    response.headers["Cross-Origin-Resource-Policy"] = "same-origin"
+    response.headers["X-Robots-Tag"] = "noindex, nofollow"
 
     if is_head:
         return Response(

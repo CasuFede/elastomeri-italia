@@ -48,13 +48,16 @@ import '../styles/admin.css';
         </main>
     </div>
 
-    <script is:inline>
-        const loginForm = document.getElementById('login-form');
-        const loginButton = document.getElementById('login-btn');
+    <script>
+        const loginForm = document.getElementById('login-form') as HTMLFormElement | null;
+        const loginButton = document.getElementById('login-btn') as HTMLButtonElement | null;
         const errorMessage = document.getElementById('error-msg');
+        const usernameInput = document.getElementById('username') as HTMLInputElement | null;
+        const passwordInput = document.getElementById('password') as HTMLInputElement | null;
         const sessionKey = 'poliurea-admin-logged';
 
-        const mostraErrore = (messaggio) => {
+        const mostraErrore = (messaggio: string) => {
+            if (!errorMessage) return;
             errorMessage.textContent = messaggio;
             errorMessage.classList.remove('hidden');
         };
@@ -63,10 +66,11 @@ import '../styles/admin.css';
             mostraErrore('La sessione è scaduta. Accedi di nuovo per continuare.');
         }
 
-        loginForm.addEventListener('submit', async (evento) => {
+        loginForm?.addEventListener('submit', async (evento) => {
             evento.preventDefault();
-            const username = document.getElementById('username').value.trim();
-            const password = document.getElementById('password').value;
+            if (!loginButton || !errorMessage || !usernameInput || !passwordInput) return;
+            const username = usernameInput.value.trim();
+            const password = passwordInput.value;
             loginButton.disabled = true;
             loginButton.textContent = 'Verifica accesso...';
             errorMessage.classList.add('hidden');
@@ -79,13 +83,13 @@ import '../styles/admin.css';
                 });
                 if (risposta.status === 401) throw new Error('Nome utente o password non corretti.');
                 if (!risposta.ok) {
-                    const err = await risposta.json().catch(() => ({}));
+                    const err = (await risposta.json().catch(() => ({}))) as { detail?: string };
                     throw new Error(err.detail || `Errore del server (HTTP ${risposta.status}).`);
                 }
                 sessionStorage.setItem(sessionKey, '1');
                 window.location.replace('/admin');
             } catch (errore) {
-                mostraErrore(errore.message || 'Impossibile accedere. Riprova tra poco.');
+                mostraErrore(errore instanceof Error ? errore.message : 'Impossibile accedere. Riprova tra poco.');
             } finally {
                 loginButton.disabled = false;
                 loginButton.textContent = 'Accedi';

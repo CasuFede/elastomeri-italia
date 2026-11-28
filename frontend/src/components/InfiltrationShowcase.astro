@@ -39,9 +39,11 @@ const scenari = [
                     <button
                         type="button"
                         role="tab"
+                        id={`inf-scenario-tab-${s.id}`}
                         class={`inf-scenario-tab ${idx === 0 ? 'is-active' : ''}`}
                         data-scenario-tab={s.id}
                         aria-selected={idx === 0 ? 'true' : 'false'}
+                        aria-controls={`inf-slide-${s.id}`}
                     >
                         <span class="inf-scenario-tab-num">{s.num}</span>
                         <span>{s.tab}</span>
@@ -70,6 +72,62 @@ const scenari = [
             </div>
         </div>
 
+        <!-- Defs SVG condivisi tra i 3 scenari (evita duplicazioni di gradienti/filtri nell'HTML) -->
+        <svg class="inf-shared-defs" aria-hidden="true" focusable="false" width="0" height="0">
+            <defs>
+                <pattern id="inf-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                    <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.65" opacity="0.55" />
+                </pattern>
+                <pattern id="inf-screed" width="12" height="12" patternUnits="userSpaceOnUse">
+                    <rect width="12" height="12" fill="#E2E8F0" />
+                    <circle cx="3" cy="4" r="0.9" fill="#94A3B8" />
+                    <circle cx="9" cy="9" r="0.9" fill="#94A3B8" />
+                </pattern>
+                <radialGradient id="inf-damp" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.46" />
+                    <stop offset="55%" stop-color="#64748B" stop-opacity="0.28" />
+                    <stop offset="100%" stop-color="#94A3B8" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="inf-mold" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#475569" stop-opacity="0.54" />
+                    <stop offset="60%" stop-color="#64748B" stop-opacity="0.22" />
+                    <stop offset="100%" stop-color="#64748B" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="inf-ir-hot" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#EF4444" stop-opacity="0.88" />
+                    <stop offset="45%" stop-color="#F97316" stop-opacity="0.58" />
+                    <stop offset="78%" stop-color="#FACC15" stop-opacity="0.26" />
+                    <stop offset="100%" stop-color="#FACC15" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="inf-scan" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.06" />
+                    <stop offset="50%" stop-color="#F59E0B" stop-opacity="0.16" />
+                    <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.06" />
+                </linearGradient>
+                <linearGradient id="inf-hygro" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#22C55E" />
+                    <stop offset="50%" stop-color="#FACC15" />
+                    <stop offset="100%" stop-color="#EF4444" />
+                </linearGradient>
+                <linearGradient id="inf-spray" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0071E3" stop-opacity="0.78" />
+                    <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.05" />
+                </linearGradient>
+                <clipPath id="inf-loupe-116">
+                    <circle cx="144" cy="116" r="56" />
+                </clipPath>
+                <clipPath id="inf-loupe-96">
+                    <circle cx="144" cy="96" r="54" />
+                </clipPath>
+                <filter id="inf-shadow" x="-15%" y="-15%" width="130%" height="135%">
+                    <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#0F172A" flood-opacity="0.12" />
+                </filter>
+            </defs>
+        </svg>
+
+        <!-- Annunciatore accessibile singolo per gli screen reader -->
+        <div id="inf-live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
         <!-- Card Principale con Timeline Animata in Alto e Carosello Orizzontale degli Scenari -->
         <div class="inf-card" id="inf-showcase" data-phase="0" data-scenario="0">
             <!-- Barra timeline interattiva a 6 fasi (in alto per rendere subito visibile l'animazione) -->
@@ -78,9 +136,11 @@ const scenari = [
                     <button
                         type="button"
                         role="tab"
+                        id={`inf-step-tab-${fase.id}`}
                         class={`inf-step-btn ${idx === 0 ? 'is-active' : ''}`}
                         data-step-btn={fase.id}
                         aria-selected={idx === 0 ? 'true' : 'false'}
+                        aria-controls="inf-carousel-viewport"
                     >
                         <span class="inf-step-meta">
                             <span class="inf-step-num">{fase.num}</span>
@@ -119,9 +179,9 @@ const scenari = [
                         <!-- ===============================================================
                              SCENARIO 01: CASA — TETTO, TERRAZZI E BALCONI (SENZA INTERRATO)
                              =============================================================== -->
-                        <div class="inf-slide" data-scenario-slide="0" aria-hidden="false">
+                        <div class="inf-slide" id="inf-slide-0" role="tabpanel" aria-labelledby="inf-scenario-tab-0" data-scenario-slide="0" aria-hidden="false">
                             <div class="inf-stage">
-                                <div class="inf-copy-stack" aria-live="polite">
+                                <div class="inf-copy-stack">
                                     <div class="inf-panel is-active" data-panel="0">
                                         <span class="inf-panel-kicker">Esempio 01 · Tetto, Terrazzi e Balconi</span>
                                         <h3 class="inf-panel-title">Dove c'è una crepa,<br /><em>l'acqua passa.</em></h3>
@@ -136,7 +196,7 @@ const scenari = [
                                         </div>
                                     </div>
 
-                                    <div class="inf-panel" data-panel="1" aria-hidden="true">
+                                    <div class="inf-panel" data-panel="1" aria-hidden="true" inert>
                                         <span class="inf-panel-kicker inf-panel-kicker--danger">02 · I danni da infiltrazione</span>
                                         <h3 class="inf-panel-title">L'acqua trova<br /><em class="is-danger">sempre la strada.</em></h3>
                                         <p class="inf-panel-desc">
@@ -150,7 +210,7 @@ const scenari = [
                                         </div>
                                     </div>
 
-                                    <div class="inf-panel" data-panel="2" aria-hidden="true">
+                                    <div class="inf-panel" data-panel="2" aria-hidden="true" inert>
                                         <span class="inf-panel-kicker inf-panel-kicker--amber">03 · Diagnosi strumentale</span>
                                         <h3 class="inf-panel-title">Prima capire<br /><em>l'origine esatta.</em></h3>
                                         <p class="inf-panel-desc">
@@ -163,7 +223,7 @@ const scenari = [
                                         </div>
                                     </div>
 
-                                    <div class="inf-panel" data-panel="3" aria-hidden="true">
+                                    <div class="inf-panel" data-panel="3" aria-hidden="true" inert>
                                         <span class="inf-panel-kicker">04 · Preparazione del supporto</span>
                                         <h3 class="inf-panel-title">Poi preparare<br /><em>senza demolire.</em></h3>
                                         <p class="inf-panel-desc">
@@ -176,7 +236,7 @@ const scenari = [
                                         </div>
                                     </div>
 
-                                    <div class="inf-panel" data-panel="4" aria-hidden="true">
+                                    <div class="inf-panel" data-panel="4" aria-hidden="true" inert>
                                         <span class="inf-panel-kicker">05 · La nostra soluzione</span>
                                         <h3 class="inf-panel-title">Una sola corazza<br /><em>senza giunzioni.</em></h3>
                                         <p class="inf-panel-desc">
@@ -189,7 +249,7 @@ const scenari = [
                                         </div>
                                     </div>
 
-                                    <div class="inf-panel" data-panel="5" aria-hidden="true">
+                                    <div class="inf-panel" data-panel="5" aria-hidden="true" inert>
                                         <span class="inf-panel-kicker inf-panel-kicker--success">06 · Il risultato finale</span>
                                         <h3 class="inf-panel-title">Asciutto per sempre.<br /><em class="is-success">Pedonabile in 60 minuti.</em></h3>
                                         <p class="inf-panel-desc">
@@ -201,7 +261,7 @@ const scenari = [
                                             <span class="inf-pill inf-pill--success">Zero demolizioni</span>
                                         </div>
                                         <div class="inf-panel-actions">
-                                            <a class="ps-pill-btn ps-pill-btn--solid" href="/fondazioni">
+                                            <a class="ps-pill-btn ps-pill-btn--solid" href="/servizi">
                                                 Scopri tutti i servizi <span aria-hidden="true">→</span>
                                             </a>
                                             <a class="ps-text-link" href="/preventivo">
@@ -219,49 +279,7 @@ const scenari = [
                                         role="img"
                                         aria-label="Animazione casa: infiltrazioni su tetto, terrazzi e balconi, diagnosi termografica, preparazione del supporto, applicazione della membrana continua e risultato finale asciutto"
                                     >
-                                        <defs>
-                                            <pattern id="inf1-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-                                                <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.65" opacity="0.55" />
-                                            </pattern>
-                                            <radialGradient id="inf1-damp" cx="50%" cy="50%" r="50%">
-                                                <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.44" />
-                                                <stop offset="55%" stop-color="#64748B" stop-opacity="0.28" />
-                                                <stop offset="100%" stop-color="#94A3B8" stop-opacity="0" />
-                                            </radialGradient>
-                                            <radialGradient id="inf1-mold" cx="50%" cy="50%" r="50%">
-                                                <stop offset="0%" stop-color="#475569" stop-opacity="0.54" />
-                                                <stop offset="60%" stop-color="#64748B" stop-opacity="0.22" />
-                                                <stop offset="100%" stop-color="#64748B" stop-opacity="0" />
-                                            </radialGradient>
-                                            <radialGradient id="inf1-ir-hot" cx="50%" cy="50%" r="50%">
-                                                <stop offset="0%" stop-color="#EF4444" stop-opacity="0.88" />
-                                                <stop offset="45%" stop-color="#F97316" stop-opacity="0.58" />
-                                                <stop offset="78%" stop-color="#FACC15" stop-opacity="0.26" />
-                                                <stop offset="100%" stop-color="#FACC15" stop-opacity="0" />
-                                            </radialGradient>
-                                            <linearGradient id="inf1-scan" x1="0" y1="0" x2="0" y2="1">
-                                                <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.06" />
-                                                <stop offset="50%" stop-color="#F59E0B" stop-opacity="0.16" />
-                                                <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.06" />
-                                            </linearGradient>
-                                            <linearGradient id="inf1-hygro" x1="0" y1="0" x2="1" y2="0">
-                                                <stop offset="0%" stop-color="#22C55E" />
-                                                <stop offset="50%" stop-color="#FACC15" />
-                                                <stop offset="100%" stop-color="#EF4444" />
-                                            </linearGradient>
-                                            <linearGradient id="inf1-spray" x1="0" y1="0" x2="0" y2="1">
-                                                <stop offset="0%" stop-color="#0071E3" stop-opacity="0.78" />
-                                                <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.05" />
-                                            </linearGradient>
-                                            <clipPath id="inf1-loupe">
-                                                <circle cx="144" cy="116" r="56" />
-                                            </clipPath>
-                                            <filter id="inf1-shadow" x="-15%" y="-15%" width="130%" height="135%">
-                                                <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#0F172A" flood-opacity="0.12" />
-                                            </filter>
-                                        </defs>
-
-                                        <rect x="0" y="0" width="800" height="500" fill="url(#inf1-grid)" />
+                                        <rect x="0" y="0" width="800" height="500" fill="url(#inf-grid)" />
 
                                         <!-- Edificio fuori terra (zero interrato!) -->
                                         <g>
@@ -357,7 +375,7 @@ const scenari = [
                                         <!-- Callout Fase 0 -->
                                         <g class="inf-layer layer-callouts" font-family="Inter Variable, Inter, sans-serif">
                                             <line x1="286" y1="74" x2="368" y2="125" stroke="#DC2626" stroke-width="1.4" stroke-dasharray="3 2" />
-                                            <g filter="url(#inf1-shadow)">
+                                            <g filter="url(#inf-shadow)">
                                                 <rect x="112" y="59" width="176" height="30" rx="15" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.3" />
                                                 <circle cx="128" cy="74" r="9" fill="#DC2626" />
                                                 <text x="128" y="78" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">1</text>
@@ -365,7 +383,7 @@ const scenari = [
                                             </g>
 
                                             <line x1="178" y1="210" x2="212" y2="281" stroke="#DC2626" stroke-width="1.4" stroke-dasharray="3 2" />
-                                            <g filter="url(#inf1-shadow)">
+                                            <g filter="url(#inf-shadow)">
                                                 <rect x="18" y="188" width="178" height="30" rx="15" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.3" />
                                                 <circle cx="34" cy="203" r="9" fill="#DC2626" />
                                                 <text x="34" y="207" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">2</text>
@@ -373,7 +391,7 @@ const scenari = [
                                             </g>
 
                                             <line x1="672" y1="192" x2="649" y2="285" stroke="#DC2626" stroke-width="1.4" stroke-dasharray="3 2" />
-                                            <g filter="url(#inf1-shadow)">
+                                            <g filter="url(#inf-shadow)">
                                                 <rect x="596" y="162" width="184" height="30" rx="15" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.3" />
                                                 <circle cx="612" cy="177" r="9" fill="#DC2626" />
                                                 <text x="612" y="181" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">3</text>
@@ -381,7 +399,7 @@ const scenari = [
                                             </g>
 
                                             <line x1="612" y1="354" x2="585" y2="346" stroke="#DC2626" stroke-width="1.4" stroke-dasharray="3 2" />
-                                            <g filter="url(#inf1-shadow)">
+                                            <g filter="url(#inf-shadow)">
                                                 <rect x="612" y="339" width="166" height="30" rx="15" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.3" />
                                                 <circle cx="628" cy="354" r="9" fill="#DC2626" />
                                                 <text x="628" y="358" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">4</text>
@@ -402,7 +420,7 @@ const scenari = [
                                             <line x1="674" y1="142" x2="670" y2="158" class="inf-rain-drop inf-rain-drop--c" />
                                             <line x1="196" y1="198" x2="192" y2="214" class="inf-rain-drop" />
 
-                                            <g stroke="none" filter="url(#inf1-shadow)" font-family="Inter Variable, Inter, sans-serif">
+                                            <g stroke="none" filter="url(#inf-shadow)" font-family="Inter Variable, Inter, sans-serif">
                                                 <rect x="34" y="32" width="218" height="32" rx="16" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.2" />
                                                 <circle cx="52" cy="48" r="4.5" fill="#DC2626" />
                                                 <text x="64" y="52" fill="#991B1B" font-size="11.5" font-weight="800">INFILTRAZIONI ATTIVE · 4 ZONE</text>
@@ -412,8 +430,8 @@ const scenari = [
                                         <g class="inf-layer layer-damages">
                                             <!-- Tetto -> gocciolamento e macchia soffitto primo piano -->
                                             <line x1="376" y1="136" x2="376" y2="202" stroke="#2563EB" stroke-width="2.4" class="inf-seep-line" />
-                                            <ellipse cx="376" cy="202" rx="36" ry="13" fill="url(#inf1-damp)" />
-                                            <ellipse cx="376" cy="200" rx="18" ry="6" fill="url(#inf1-mold)" />
+                                            <ellipse cx="376" cy="202" rx="36" ry="13" fill="url(#inf-damp)" />
+                                            <ellipse cx="376" cy="200" rx="18" ry="6" fill="url(#inf-mold)" />
                                             <rect x="371" y="204" width="10" height="66" rx="5" fill="#60A5FA" opacity="0.34" />
                                             <circle cx="376" cy="212" r="3" fill="#2563EB" class="inf-drip-dot" />
                                             <circle cx="376" cy="220" r="2.5" fill="#3B82F6" class="inf-drip-dot inf-drip-dot--2" />
@@ -421,27 +439,27 @@ const scenari = [
                                             <!-- Terrazzo -> ristagno e gocciolamento nel soggiorno sottostante -->
                                             <rect x="156" y="283" width="128" height="7" rx="3.5" fill="#3B82F6" opacity="0.62" />
                                             <line x1="216" y1="292" x2="216" y2="332" stroke="#2563EB" stroke-width="2.2" class="inf-seep-line" />
-                                            <ellipse cx="216" cy="312" rx="32" ry="13" fill="url(#inf1-damp)" />
-                                            <ellipse cx="216" cy="310" rx="16" ry="7" fill="url(#inf1-mold)" />
+                                            <ellipse cx="216" cy="312" rx="32" ry="13" fill="url(#inf-damp)" />
+                                            <ellipse cx="216" cy="310" rx="16" ry="7" fill="url(#inf-mold)" />
                                             <circle cx="216" cy="322" r="2.8" fill="#2563EB" class="inf-drip-dot inf-drip-dot--3" />
 
                                             <!-- Balcone -> ristagno, percolazione frontalino e umidità parete -->
                                             <rect x="588" y="284" width="98" height="6" rx="3" fill="#3B82F6" opacity="0.58" />
                                             <line x1="646" y1="298" x2="646" y2="336" stroke="#2563EB" stroke-width="2.2" class="inf-seep-line" />
                                             <circle cx="646" cy="306" r="2.8" fill="#2563EB" class="inf-drip-dot inf-drip-dot--2" />
-                                            <ellipse cx="562" cy="312" rx="18" ry="28" fill="url(#inf1-damp)" />
-                                            <ellipse cx="566" cy="346" rx="14" ry="22" fill="url(#inf1-mold)" />
+                                            <ellipse cx="562" cy="312" rx="18" ry="28" fill="url(#inf-damp)" />
+                                            <ellipse cx="566" cy="346" rx="14" ry="22" fill="url(#inf-mold)" />
                                         </g>
 
                                         <!-- FASE 2: Diagnosi IR + Igrometro -->
                                         <g class="inf-layer layer-diagnosis">
-                                            <circle cx="376" cy="172" r="34" fill="url(#inf1-ir-hot)" class="inf-thermal-spot" />
-                                            <circle cx="216" cy="306" r="32" fill="url(#inf1-ir-hot)" class="inf-thermal-spot" />
-                                            <circle cx="640" cy="300" r="26" fill="url(#inf1-ir-hot)" class="inf-thermal-spot" />
-                                            <circle cx="564" cy="340" r="30" fill="url(#inf1-ir-hot)" class="inf-thermal-spot" />
+                                            <circle cx="376" cy="172" r="34" fill="url(#inf-ir-hot)" class="inf-thermal-spot" />
+                                            <circle cx="216" cy="306" r="32" fill="url(#inf-ir-hot)" class="inf-thermal-spot" />
+                                            <circle cx="640" cy="300" r="26" fill="url(#inf-ir-hot)" class="inf-thermal-spot" />
+                                            <circle cx="564" cy="340" r="30" fill="url(#inf-ir-hot)" class="inf-thermal-spot" />
 
                                             <g class="inf-ir-scanner">
-                                                <rect x="134" y="120" width="576" height="118" rx="14" fill="url(#inf1-scan)" stroke="#F59E0B" stroke-width="1.6" />
+                                                <rect x="134" y="120" width="576" height="118" rx="14" fill="url(#inf-scan)" stroke="#F59E0B" stroke-width="1.6" />
                                                 <line x1="140" y1="179" x2="704" y2="179" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.85" />
                                                 <path d="M 134 142 L 134 120 L 156 120 M 688 120 L 710 120 L 710 142 M 134 216 L 134 238 L 156 238 M 688 238 L 710 238 L 710 216" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" />
                                                 <rect x="584" y="130" width="112" height="24" rx="12" fill="#161D2E" />
@@ -449,10 +467,10 @@ const scenari = [
                                                 <text x="607" y="146" fill="#FFFFFF" font-family="Inter Variable, Inter, sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.06em">IR · TERMO</text>
                                             </g>
 
-                                            <g filter="url(#inf1-shadow)" font-family="Inter Variable, Inter, sans-serif">
+                                            <g filter="url(#inf-shadow)" font-family="Inter Variable, Inter, sans-serif">
                                                 <rect x="24" y="18" width="170" height="92" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.2" />
                                                 <path d="M 66 84 A 43 43 0 0 1 152 84" fill="none" stroke="#E5E7EB" stroke-width="8.5" stroke-linecap="round" />
-                                                <path d="M 66 84 A 43 43 0 0 1 152 84" fill="none" stroke="url(#inf1-hygro)" stroke-width="8.5" stroke-linecap="round" />
+                                                <path d="M 66 84 A 43 43 0 0 1 152 84" fill="none" stroke="url(#inf-hygro)" stroke-width="8.5" stroke-linecap="round" />
                                                 <g class="inf-hygro-needle">
                                                     <line x1="109" y1="84" x2="109" y2="49" stroke="#1D1D1F" stroke-width="2.8" stroke-linecap="round" />
                                                 </g>
@@ -481,7 +499,7 @@ const scenari = [
                                                     </g>
                                                 </g>
                                             </g>
-                                            <g filter="url(#inf1-shadow)" font-family="Inter Variable, Inter, sans-serif">
+                                            <g filter="url(#inf-shadow)" font-family="Inter Variable, Inter, sans-serif">
                                                 <rect x="34" y="34" width="228" height="58" rx="14" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.3" />
                                                 <text x="50" y="57" fill="#0064CC" font-size="10.5" font-weight="800" letter-spacing="0.08em">PRIMER EPOSSIDICO</text>
                                                 <text x="50" y="77" fill="#1D1D1F" font-size="13.5" font-weight="800">Adesione &gt; 2,5 MPa</text>
@@ -499,7 +517,7 @@ const scenari = [
                                         <g class="inf-layer layer-spray">
                                             <g transform="translate(386, 86)">
                                                 <g class="inf-spray-rig">
-                                                    <polygon points="10,16 -10,48 30,48" fill="url(#inf1-spray)" class="inf-spray-cone" />
+                                                    <polygon points="10,16 -10,48 30,48" fill="url(#inf-spray)" class="inf-spray-cone" />
                                                     <path d="M 4 -8 L 18 -8 L 15 12 L 7 12 Z" fill="#161D2E" />
                                                     <rect x="13" y="-2" width="12" height="5" rx="2" fill="#0071E3" />
                                                     <circle cx="11" cy="14" r="2.8" fill="#38BDF8" />
@@ -510,9 +528,9 @@ const scenari = [
                                         <!-- Lente stratigrafia (Fase 4) -->
                                         <g class="inf-layer layer-loupe" font-family="Inter Variable, Inter, sans-serif">
                                             <line x1="196" y1="136" x2="364" y2="132" stroke="#0071E3" stroke-width="1.5" stroke-dasharray="4 3" />
-                                            <g filter="url(#inf1-shadow)">
+                                            <g filter="url(#inf-shadow)">
                                                 <circle cx="144" cy="116" r="60" fill="#FFFFFF" stroke="#161D2E" stroke-width="3" />
-                                                <g clip-path="url(#inf1-loupe)">
+                                                <g clip-path="url(#inf-loupe-116)">
                                                     <rect x="84" y="56" width="120" height="36" fill="#F8FAFC" />
                                                     <rect x="84" y="92" width="120" height="20" fill="#0071E3" />
                                                     <rect x="84" y="112" width="120" height="9" fill="#7DD3FC" />
@@ -541,11 +559,11 @@ const scenari = [
                                                 <circle cx="526" cy="136" r="3" class="inf-bounce-drop--right" />
                                                 <circle cx="646" cy="282" r="3" class="inf-bounce-drop--right" />
                                             </g>
-                                            <g filter="url(#inf1-shadow)" font-family="Inter Variable, Inter, sans-serif">
+                                            <g filter="url(#inf-shadow)" font-family="Inter Variable, Inter, sans-serif">
                                                 <rect x="358" y="308" width="154" height="28" rx="14" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.2" />
                                                 <text x="435" y="326" text-anchor="middle" fill="#166534" font-size="11" font-weight="800">✓ 0% INFILTRAZIONI</text>
                                             </g>
-                                            <g filter="url(#inf1-shadow)" font-family="Inter Variable, Inter, sans-serif">
+                                            <g filter="url(#inf-shadow)" font-family="Inter Variable, Inter, sans-serif">
                                                 <rect x="36" y="32" width="174" height="146" rx="20" fill="#FFFFFF" stroke="#BBF7D0" stroke-width="1.4" />
                                                 <circle cx="123" cy="94" r="36" fill="none" stroke="#E5E7EB" stroke-width="6" />
                                                 <circle cx="123" cy="94" r="36" fill="none" stroke="#16A34A" stroke-width="6" stroke-linecap="round" transform="rotate(-90 123 94)" class="inf-ring-progress" />
@@ -562,9 +580,9 @@ const scenari = [
                         <!-- ===============================================================
                              SCENARIO 02: CAPANNONE INDUSTRIALE — COPERTURE, LUCERNARI E GUAINE
                              =============================================================== -->
-                        <div class="inf-slide" data-scenario-slide="1" aria-hidden="true">
+                        <div class="inf-slide" id="inf-slide-1" role="tabpanel" aria-labelledby="inf-scenario-tab-1" data-scenario-slide="1" aria-hidden="true" inert>
                             <div class="inf-stage">
-                                <div class="inf-copy-stack" aria-live="polite">
+                                <div class="inf-copy-stack">
                                     <div class="inf-panel is-active" data-panel="0">
                                         <span class="inf-panel-kicker">Esempio 02 · Capannone Industriale</span>
                                         <h3 class="inf-panel-title">Grandi coperture,<br /><em>punti critici nascosti.</em></h3>
@@ -579,7 +597,7 @@ const scenari = [
                                         </div>
                                     </div>
 
-                                    <div class="inf-panel" data-panel="1" aria-hidden="true">
+                                    <div class="inf-panel" data-panel="1" aria-hidden="true" inert>
                                         <span class="inf-panel-kicker inf-panel-kicker--danger">02 · Danni in stabilimento</span>
                                         <h3 class="inf-panel-title">Una perdita ferma<br /><em class="is-danger">merci e produzione.</em></h3>
                                         <p class="inf-panel-desc">
@@ -593,7 +611,7 @@ const scenari = [
                                         </div>
                                     </div>
 
-                                    <div class="inf-panel" data-panel="2" aria-hidden="true">
+                                    <div class="inf-panel" data-panel="2" aria-hidden="true" inert>
                                         <span class="inf-panel-kicker inf-panel-kicker--amber">03 · Diagnosi industriale</span>
                                         <h3 class="inf-panel-title">Mappatura precisa<br /><em>su tutta la copertura.</em></h3>
                                         <p class="inf-panel-desc">
@@ -606,7 +624,7 @@ const scenari = [
                                         </div>
                                     </div>
 
-                                    <div class="inf-panel" data-panel="3" aria-hidden="true">
+                                    <div class="inf-panel" data-panel="3" aria-hidden="true" inert>
                                         <span class="inf-panel-kicker">04 · Preparazione rapida</span>
                                         <h3 class="inf-panel-title">Zero smaltimento<br /><em>della vecchia copertura.</em></h3>
                                         <p class="inf-panel-desc">
@@ -619,7 +637,7 @@ const scenari = [
                                         </div>
                                     </div>
 
-                                    <div class="inf-panel" data-panel="4" aria-hidden="true">
+                                    <div class="inf-panel" data-panel="4" aria-hidden="true" inert>
                                         <span class="inf-panel-kicker">05 · Poliurea a caldo o Remat</span>
                                         <h3 class="inf-panel-title">Fino a 1.000 mq/g<br /><em>senza fermi aziendali.</em></h3>
                                         <p class="inf-panel-desc">
@@ -632,7 +650,7 @@ const scenari = [
                                         </div>
                                     </div>
 
-                                    <div class="inf-panel" data-panel="5" aria-hidden="true">
+                                    <div class="inf-panel" data-panel="5" aria-hidden="true" inert>
                                         <span class="inf-panel-kicker inf-panel-kicker--success">06 · Copertura protetta</span>
                                         <h3 class="inf-panel-title">Stabilimento asciutto.<br /><em class="is-success">Zero fermi operativi.</em></h3>
                                         <p class="inf-panel-desc">
@@ -644,7 +662,7 @@ const scenari = [
                                             <span class="inf-pill inf-pill--success">Resistente a UV e sbalzi termici</span>
                                         </div>
                                         <div class="inf-panel-actions">
-                                            <a class="ps-pill-btn ps-pill-btn--solid" href="/fondazioni">
+                                            <a class="ps-pill-btn ps-pill-btn--solid" href="/servizi">
                                                 Scopri tutti i servizi <span aria-hidden="true">→</span>
                                             </a>
                                             <a class="ps-text-link" href="/preventivo">
@@ -662,44 +680,7 @@ const scenari = [
                                         role="img"
                                         aria-label="Animazione capannone industriale: infiltrazioni da lucernari, lamiere e guaine, diagnosi termografica, preparazione del supporto, applicazione della membrana continua e copertura asciutta"
                                     >
-                                        <defs>
-                                            <pattern id="inf2-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-                                                <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.65" opacity="0.55" />
-                                            </pattern>
-                                            <radialGradient id="inf2-damp" cx="50%" cy="50%" r="50%">
-                                                <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.44" />
-                                                <stop offset="55%" stop-color="#64748B" stop-opacity="0.28" />
-                                                <stop offset="100%" stop-color="#94A3B8" stop-opacity="0" />
-                                            </radialGradient>
-                                            <radialGradient id="inf2-ir-hot" cx="50%" cy="50%" r="50%">
-                                                <stop offset="0%" stop-color="#EF4444" stop-opacity="0.88" />
-                                                <stop offset="45%" stop-color="#F97316" stop-opacity="0.58" />
-                                                <stop offset="78%" stop-color="#FACC15" stop-opacity="0.26" />
-                                                <stop offset="100%" stop-color="#FACC15" stop-opacity="0" />
-                                            </radialGradient>
-                                            <linearGradient id="inf2-scan" x1="0" y1="0" x2="0" y2="1">
-                                                <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.06" />
-                                                <stop offset="50%" stop-color="#F59E0B" stop-opacity="0.16" />
-                                                <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.06" />
-                                            </linearGradient>
-                                            <linearGradient id="inf2-hygro" x1="0" y1="0" x2="1" y2="0">
-                                                <stop offset="0%" stop-color="#22C55E" />
-                                                <stop offset="50%" stop-color="#FACC15" />
-                                                <stop offset="100%" stop-color="#EF4444" />
-                                            </linearGradient>
-                                            <linearGradient id="inf2-spray" x1="0" y1="0" x2="0" y2="1">
-                                                <stop offset="0%" stop-color="#0071E3" stop-opacity="0.78" />
-                                                <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.05" />
-                                            </linearGradient>
-                                            <clipPath id="inf2-loupe">
-                                                <circle cx="144" cy="96" r="54" />
-                                            </clipPath>
-                                            <filter id="inf2-shadow" x="-15%" y="-15%" width="130%" height="135%">
-                                                <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#0F172A" flood-opacity="0.12" />
-                                            </filter>
-                                        </defs>
-
-                                        <rect x="0" y="0" width="800" height="500" fill="url(#inf2-grid)" />
+                                        <rect x="0" y="0" width="800" height="500" fill="url(#inf-grid)" />
 
                                         <!-- Struttura Capannone Industriale -->
                                         <g>
@@ -797,7 +778,7 @@ const scenari = [
                                         <!-- Callout Fase 0 -->
                                         <g class="inf-layer layer-callouts" font-family="Inter Variable, Inter, sans-serif">
                                             <line x1="108" y1="128" x2="138" y2="195" stroke="#DC2626" stroke-width="1.4" stroke-dasharray="3 2" />
-                                            <g filter="url(#inf2-shadow)">
+                                            <g filter="url(#inf-shadow)">
                                                 <rect x="20" y="98" width="188" height="30" rx="15" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.3" />
                                                 <circle cx="36" cy="113" r="9" fill="#DC2626" />
                                                 <text x="36" y="117" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">1</text>
@@ -805,7 +786,7 @@ const scenari = [
                                             </g>
 
                                             <line x1="304" y1="90" x2="304" y2="192" stroke="#DC2626" stroke-width="1.4" stroke-dasharray="3 2" />
-                                            <g filter="url(#inf2-shadow)">
+                                            <g filter="url(#inf-shadow)">
                                                 <rect x="216" y="60" width="178" height="30" rx="15" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.3" />
                                                 <circle cx="232" cy="75" r="9" fill="#DC2626" />
                                                 <text x="232" y="79" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">2</text>
@@ -813,7 +794,7 @@ const scenari = [
                                             </g>
 
                                             <line x1="452" y1="124" x2="408" y2="195" stroke="#DC2626" stroke-width="1.4" stroke-dasharray="3 2" />
-                                            <g filter="url(#inf2-shadow)">
+                                            <g filter="url(#inf-shadow)">
                                                 <rect x="404" y="94" width="174" height="30" rx="15" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.3" />
                                                 <circle cx="420" cy="109" r="9" fill="#DC2626" />
                                                 <text x="420" y="113" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">3</text>
@@ -821,7 +802,7 @@ const scenari = [
                                             </g>
 
                                             <line x1="654" y1="118" x2="616" y2="195" stroke="#DC2626" stroke-width="1.4" stroke-dasharray="3 2" />
-                                            <g filter="url(#inf2-shadow)">
+                                            <g filter="url(#inf-shadow)">
                                                 <rect x="598" y="88" width="178" height="30" rx="15" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.3" />
                                                 <circle cx="614" cy="103" r="9" fill="#DC2626" />
                                                 <text x="614" y="107" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">4</text>
@@ -839,7 +820,7 @@ const scenari = [
                                             <line x1="548" y1="58" x2="544" y2="74" class="inf-rain-drop inf-rain-drop--c" />
                                             <line x1="636" y1="68" x2="632" y2="84" class="inf-rain-drop" />
 
-                                            <g stroke="none" filter="url(#inf2-shadow)" font-family="Inter Variable, Inter, sans-serif">
+                                            <g stroke="none" filter="url(#inf-shadow)" font-family="Inter Variable, Inter, sans-serif">
                                                 <rect x="34" y="28" width="244" height="32" rx="16" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.2" />
                                                 <circle cx="52" cy="44" r="4.5" fill="#DC2626" />
                                                 <text x="64" y="48" fill="#991B1B" font-size="11" font-weight="800">PERDITE SU MERCI E MACCHINARI</text>
@@ -855,7 +836,7 @@ const scenari = [
                                             <!-- Gocciolamenti dai lucernari e sormonti fin sopra macchinari e pavimento -->
                                             <line x1="262" y1="218" x2="262" y2="306" stroke="#2563EB" stroke-width="2.2" class="inf-seep-line" />
                                             <circle cx="262" cy="248" r="3" fill="#2563EB" class="inf-drip-dot" />
-                                            <ellipse cx="262" cy="306" rx="22" ry="8" fill="url(#inf2-damp)" />
+                                            <ellipse cx="262" cy="306" rx="22" ry="8" fill="url(#inf-damp)" />
 
                                             <line x1="402" y1="218" x2="402" y2="366" stroke="#2563EB" stroke-width="2.4" class="inf-seep-line" />
                                             <circle cx="402" cy="274" r="3" fill="#2563EB" class="inf-drip-dot inf-drip-dot--2" />
@@ -863,18 +844,18 @@ const scenari = [
 
                                             <line x1="604" y1="218" x2="604" y2="304" stroke="#2563EB" stroke-width="2.2" class="inf-seep-line" />
                                             <circle cx="604" cy="252" r="2.8" fill="#2563EB" class="inf-drip-dot inf-drip-dot--3" />
-                                            <ellipse cx="144" cy="272" rx="14" ry="30" fill="url(#inf2-damp)" />
+                                            <ellipse cx="144" cy="272" rx="14" ry="30" fill="url(#inf-damp)" />
                                         </g>
 
                                         <!-- FASE 2: Diagnosi IR capannone -->
                                         <g class="inf-layer layer-diagnosis">
-                                            <circle cx="144" cy="212" r="30" fill="url(#inf2-ir-hot)" class="inf-thermal-spot" />
-                                            <circle cx="304" cy="204" r="34" fill="url(#inf2-ir-hot)" class="inf-thermal-spot" />
-                                            <circle cx="402" cy="210" r="32" fill="url(#inf2-ir-hot)" class="inf-thermal-spot" />
-                                            <circle cx="614" cy="204" r="32" fill="url(#inf2-ir-hot)" class="inf-thermal-spot" />
+                                            <circle cx="144" cy="212" r="30" fill="url(#inf-ir-hot)" class="inf-thermal-spot" />
+                                            <circle cx="304" cy="204" r="34" fill="url(#inf-ir-hot)" class="inf-thermal-spot" />
+                                            <circle cx="402" cy="210" r="32" fill="url(#inf-ir-hot)" class="inf-thermal-spot" />
+                                            <circle cx="614" cy="204" r="32" fill="url(#inf-ir-hot)" class="inf-thermal-spot" />
 
                                             <g class="inf-ir-scanner inf-ir-scanner--low">
-                                                <rect x="108" y="138" width="600" height="108" rx="14" fill="url(#inf2-scan)" stroke="#F59E0B" stroke-width="1.6" />
+                                                <rect x="108" y="138" width="600" height="108" rx="14" fill="url(#inf-scan)" stroke="#F59E0B" stroke-width="1.6" />
                                                 <line x1="114" y1="192" x2="702" y2="192" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.85" />
                                                 <path d="M 108 160 L 108 138 L 130 138 M 686 138 L 708 138 L 708 160 M 108 224 L 108 246 L 130 246 M 686 246 L 708 246 L 708 224" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" />
                                                 <rect x="582" y="148" width="112" height="24" rx="12" fill="#161D2E" />
@@ -882,10 +863,10 @@ const scenari = [
                                                 <text x="605" y="164" fill="#FFFFFF" font-family="Inter Variable, Inter, sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.06em">IR · TERMO</text>
                                             </g>
 
-                                            <g filter="url(#inf2-shadow)" font-family="Inter Variable, Inter, sans-serif">
+                                            <g filter="url(#inf-shadow)" font-family="Inter Variable, Inter, sans-serif">
                                                 <rect x="24" y="18" width="170" height="92" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.2" />
                                                 <path d="M 66 84 A 43 43 0 0 1 152 84" fill="none" stroke="#E5E7EB" stroke-width="8.5" stroke-linecap="round" />
-                                                <path d="M 66 84 A 43 43 0 0 1 152 84" fill="none" stroke="url(#inf2-hygro)" stroke-width="8.5" stroke-linecap="round" />
+                                                <path d="M 66 84 A 43 43 0 0 1 152 84" fill="none" stroke="url(#inf-hygro)" stroke-width="8.5" stroke-linecap="round" />
                                                 <g class="inf-hygro-needle">
                                                     <line x1="109" y1="84" x2="109" y2="49" stroke="#1D1D1F" stroke-width="2.8" stroke-linecap="round" />
                                                 </g>
@@ -912,7 +893,7 @@ const scenari = [
                                                     </g>
                                                 </g>
                                             </g>
-                                            <g filter="url(#inf2-shadow)" font-family="Inter Variable, Inter, sans-serif">
+                                            <g filter="url(#inf-shadow)" font-family="Inter Variable, Inter, sans-serif">
                                                 <rect x="34" y="28" width="248" height="58" rx="14" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.3" />
                                                 <text x="50" y="51" fill="#0064CC" font-size="10.5" font-weight="800" letter-spacing="0.08em">PRIMER INDUSTRIALE</text>
                                                 <text x="50" y="71" fill="#1D1D1F" font-size="13.5" font-weight="800">Su lamiera e guaina · &gt; 2,5 MPa</text>
@@ -927,7 +908,7 @@ const scenari = [
                                         <g class="inf-layer layer-spray">
                                             <g transform="translate(396, 152)">
                                                 <g class="inf-spray-rig--flat">
-                                                    <polygon points="10,16 -10,48 30,48" fill="url(#inf2-spray)" class="inf-spray-cone" />
+                                                    <polygon points="10,16 -10,48 30,48" fill="url(#inf-spray)" class="inf-spray-cone" />
                                                     <path d="M 4 -8 L 18 -8 L 15 12 L 7 12 Z" fill="#161D2E" />
                                                     <rect x="13" y="-2" width="12" height="5" rx="2" fill="#0071E3" />
                                                     <circle cx="11" cy="14" r="2.8" fill="#38BDF8" />
@@ -938,9 +919,9 @@ const scenari = [
                                         <!-- Lente stratigrafia industriale (Fase 4) -->
                                         <g class="inf-layer layer-loupe" font-family="Inter Variable, Inter, sans-serif">
                                             <line x1="194" y1="120" x2="256" y2="196" stroke="#0071E3" stroke-width="1.5" stroke-dasharray="4 3" />
-                                            <g filter="url(#inf2-shadow)">
+                                            <g filter="url(#inf-shadow)">
                                                 <circle cx="144" cy="96" r="58" fill="#FFFFFF" stroke="#161D2E" stroke-width="3" />
-                                                <g clip-path="url(#inf2-loupe)">
+                                                <g clip-path="url(#inf-loupe-96)">
                                                     <rect x="86" y="38" width="116" height="36" fill="#F8FAFC" />
                                                     <rect x="86" y="74" width="116" height="20" fill="#0071E3" />
                                                     <rect x="86" y="94" width="116" height="9" fill="#7DD3FC" />
@@ -966,11 +947,11 @@ const scenari = [
                                                 <circle cx="402" cy="198" r="3" class="inf-bounce-drop inf-bounce-drop--2" />
                                                 <circle cx="578" cy="198" r="3" class="inf-bounce-drop--right" />
                                             </g>
-                                            <g filter="url(#inf2-shadow)" font-family="Inter Variable, Inter, sans-serif">
+                                            <g filter="url(#inf-shadow)" font-family="Inter Variable, Inter, sans-serif">
                                                 <rect x="308" y="284" width="212" height="28" rx="14" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.2" />
                                                 <text x="414" y="302" text-anchor="middle" fill="#166534" font-size="11" font-weight="800">✓ 0% INFILTRAZIONI · ZERO FERMI</text>
                                             </g>
-                                            <g filter="url(#inf2-shadow)" font-family="Inter Variable, Inter, sans-serif">
+                                            <g filter="url(#inf-shadow)" font-family="Inter Variable, Inter, sans-serif">
                                                 <rect x="34" y="22" width="174" height="142" rx="20" fill="#FFFFFF" stroke="#BBF7D0" stroke-width="1.4" />
                                                 <circle cx="121" cy="82" r="36" fill="none" stroke="#E5E7EB" stroke-width="6" />
                                                 <circle cx="121" cy="82" r="36" fill="none" stroke="#16A34A" stroke-width="6" stroke-linecap="round" transform="rotate(-90 121 82)" class="inf-ring-progress" />
@@ -987,9 +968,9 @@ const scenari = [
                         <!-- ===============================================================
                              SCENARIO 03: PAVIMENTO PALESTRA — MANTO CONTINUO IMPERMEABILE
                              =============================================================== -->
-                        <div class="inf-slide" data-scenario-slide="2" aria-hidden="true">
+                        <div class="inf-slide" id="inf-slide-2" role="tabpanel" aria-labelledby="inf-scenario-tab-2" data-scenario-slide="2" aria-hidden="true" inert>
                             <div class="inf-stage">
-                                <div class="inf-copy-stack" aria-live="polite">
+                                <div class="inf-copy-stack">
                                     <div class="inf-panel is-active" data-panel="0">
                                         <span class="inf-panel-kicker">Esempio 03 · Pavimento Palestra e Sport</span>
                                         <h3 class="inf-panel-title">Urti, lavaggi e docce:<br /><em>le fughe cedono.</em></h3>
@@ -1004,7 +985,7 @@ const scenari = [
                                         </div>
                                     </div>
 
-                                    <div class="inf-panel" data-panel="1" aria-hidden="true">
+                                    <div class="inf-panel" data-panel="1" aria-hidden="true" inert>
                                         <span class="inf-panel-kicker inf-panel-kicker--danger">02 · Danni su pavimenti sportivi</span>
                                         <h3 class="inf-panel-title">Acqua e sudore<br /><em class="is-danger">sotto la pavimentazione.</em></h3>
                                         <p class="inf-panel-desc">
@@ -1018,7 +999,7 @@ const scenari = [
                                         </div>
                                     </div>
 
-                                    <div class="inf-panel" data-panel="2" aria-hidden="true">
+                                    <div class="inf-panel" data-panel="2" aria-hidden="true" inert>
                                         <span class="inf-panel-kicker inf-panel-kicker--amber">03 · Diagnosi massetto</span>
                                         <h3 class="inf-panel-title">Verifica umidità<br /><em>sotto il pavimento.</em></h3>
                                         <p class="inf-panel-desc">
@@ -1031,7 +1012,7 @@ const scenari = [
                                         </div>
                                     </div>
 
-                                    <div class="inf-panel" data-panel="3" aria-hidden="true">
+                                    <div class="inf-panel" data-panel="3" aria-hidden="true" inert>
                                         <span class="inf-panel-kicker">04 · Preparazione pavimento</span>
                                         <h3 class="inf-panel-title">Levigatura e primer<br /><em>barriera al vapore.</em></h3>
                                         <p class="inf-panel-desc">
@@ -1044,7 +1025,7 @@ const scenari = [
                                         </div>
                                     </div>
 
-                                    <div class="inf-panel" data-panel="4" aria-hidden="true">
+                                    <div class="inf-panel" data-panel="4" aria-hidden="true" inert>
                                         <span class="inf-panel-kicker">05 · Rivestimento continuo</span>
                                         <h3 class="inf-panel-title">Un manto elastico<br /><em>senza fughe e antiurto.</em></h3>
                                         <p class="inf-panel-desc">
@@ -1057,7 +1038,7 @@ const scenari = [
                                         </div>
                                     </div>
 
-                                    <div class="inf-panel" data-panel="5" aria-hidden="true">
+                                    <div class="inf-panel" data-panel="5" aria-hidden="true" inert>
                                         <span class="inf-panel-kicker inf-panel-kicker--success">06 · Palestra subito fruibile</span>
                                         <h3 class="inf-panel-title">Igienico, impermeabile.<br /><em class="is-success">Pronto in 60 minuti.</em></h3>
                                         <p class="inf-panel-desc">
@@ -1069,7 +1050,7 @@ const scenari = [
                                             <span class="inf-pill inf-pill--success">Riapertura rapida del centro</span>
                                         </div>
                                         <div class="inf-panel-actions">
-                                            <a class="ps-pill-btn ps-pill-btn--solid" href="/fondazioni">
+                                            <a class="ps-pill-btn ps-pill-btn--solid" href="/servizi">
                                                 Scopri tutti i servizi <span aria-hidden="true">→</span>
                                             </a>
                                             <a class="ps-text-link" href="/preventivo">
@@ -1087,49 +1068,7 @@ const scenari = [
                                         role="img"
                                         aria-label="Animazione pavimento palestra e spogliatoi: danni da urti, fughe e docce nel massetto, diagnosi igrometrica, levigatura, rivestimento continuo impermeabile e risultato antiurto"
                                     >
-                                        <defs>
-                                            <pattern id="inf3-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-                                                <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.65" opacity="0.55" />
-                                            </pattern>
-                                            <pattern id="inf3-screed" width="12" height="12" patternUnits="userSpaceOnUse">
-                                                <rect width="12" height="12" fill="#E2E8F0" />
-                                                <circle cx="3" cy="4" r="0.9" fill="#94A3B8" />
-                                                <circle cx="9" cy="9" r="0.9" fill="#94A3B8" />
-                                            </pattern>
-                                            <radialGradient id="inf3-damp" cx="50%" cy="50%" r="50%">
-                                                <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.48" />
-                                                <stop offset="55%" stop-color="#64748B" stop-opacity="0.3" />
-                                                <stop offset="100%" stop-color="#94A3B8" stop-opacity="0" />
-                                            </radialGradient>
-                                            <radialGradient id="inf3-ir-hot" cx="50%" cy="50%" r="50%">
-                                                <stop offset="0%" stop-color="#EF4444" stop-opacity="0.88" />
-                                                <stop offset="45%" stop-color="#F97316" stop-opacity="0.58" />
-                                                <stop offset="78%" stop-color="#FACC15" stop-opacity="0.26" />
-                                                <stop offset="100%" stop-color="#FACC15" stop-opacity="0" />
-                                            </radialGradient>
-                                            <linearGradient id="inf3-scan" x1="0" y1="0" x2="0" y2="1">
-                                                <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.06" />
-                                                <stop offset="50%" stop-color="#F59E0B" stop-opacity="0.16" />
-                                                <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.06" />
-                                            </linearGradient>
-                                            <linearGradient id="inf3-hygro" x1="0" y1="0" x2="1" y2="0">
-                                                <stop offset="0%" stop-color="#22C55E" />
-                                                <stop offset="50%" stop-color="#FACC15" />
-                                                <stop offset="100%" stop-color="#EF4444" />
-                                            </linearGradient>
-                                            <linearGradient id="inf3-spray" x1="0" y1="0" x2="0" y2="1">
-                                                <stop offset="0%" stop-color="#0071E3" stop-opacity="0.78" />
-                                                <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.05" />
-                                            </linearGradient>
-                                            <clipPath id="inf3-loupe">
-                                                <circle cx="144" cy="116" r="56" />
-                                            </clipPath>
-                                            <filter id="inf3-shadow" x="-15%" y="-15%" width="130%" height="135%">
-                                                <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#0F172A" flood-opacity="0.12" />
-                                            </filter>
-                                        </defs>
-
-                                        <rect x="0" y="0" width="800" height="500" fill="url(#inf3-grid)" />
+                                        <rect x="0" y="0" width="800" height="500" fill="url(#inf-grid)" />
 
                                         <!-- Sezione Palestra + Solaio/Massetto -->
                                         <g>
@@ -1189,7 +1128,7 @@ const scenari = [
                                                 <line x1="612" y1="340" x2="612" y2="348" />
                                             </g>
                                             <!-- Massetto cementizio in sezione -->
-                                            <rect x="130" y="348" width="548" height="44" fill="url(#inf3-screed)" />
+                                            <rect x="130" y="348" width="548" height="44" fill="url(#inf-screed)" />
                                             <!-- Solaio portante sottostante -->
                                             <rect x="118" y="392" width="572" height="46" rx="2" fill="#64748B" />
                                             <text x="404" y="420" text-anchor="middle" fill="#E2E8F0" font-family="Inter Variable, Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="0.08em">SOLAIO E LOCALI SOTTOSTANTI</text>
@@ -1226,7 +1165,7 @@ const scenari = [
                                         <!-- Callout Fase 0 -->
                                         <g class="inf-layer layer-callouts" font-family="Inter Variable, Inter, sans-serif">
                                             <line x1="126" y1="122" x2="212" y2="332" stroke="#DC2626" stroke-width="1.4" stroke-dasharray="3 2" />
-                                            <g filter="url(#inf3-shadow)">
+                                            <g filter="url(#inf-shadow)">
                                                 <rect x="24" y="92" width="184" height="30" rx="15" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.3" />
                                                 <circle cx="40" cy="107" r="9" fill="#DC2626" />
                                                 <text x="40" y="111" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">1</text>
@@ -1234,7 +1173,7 @@ const scenari = [
                                             </g>
 
                                             <line x1="332" y1="112" x2="332" y2="330" stroke="#DC2626" stroke-width="1.4" stroke-dasharray="3 2" />
-                                            <g filter="url(#inf3-shadow)">
+                                            <g filter="url(#inf-shadow)">
                                                 <rect x="236" y="82" width="186" height="30" rx="15" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.3" />
                                                 <circle cx="252" cy="97" r="9" fill="#DC2626" />
                                                 <text x="252" y="101" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">2</text>
@@ -1242,7 +1181,7 @@ const scenari = [
                                             </g>
 
                                             <line x1="486" y1="454" x2="466" y2="378" stroke="#DC2626" stroke-width="1.4" stroke-dasharray="3 2" />
-                                            <g filter="url(#inf3-shadow)">
+                                            <g filter="url(#inf-shadow)">
                                                 <rect x="394" y="454" width="194" height="30" rx="15" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.3" />
                                                 <circle cx="410" cy="469" r="9" fill="#DC2626" />
                                                 <text x="410" y="473" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">3</text>
@@ -1250,7 +1189,7 @@ const scenari = [
                                             </g>
 
                                             <line x1="654" y1="126" x2="614" y2="332" stroke="#DC2626" stroke-width="1.4" stroke-dasharray="3 2" />
-                                            <g filter="url(#inf3-shadow)">
+                                            <g filter="url(#inf-shadow)">
                                                 <rect x="576" y="96" width="190" height="30" rx="15" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.3" />
                                                 <circle cx="592" cy="111" r="9" fill="#DC2626" />
                                                 <text x="592" y="115" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">4</text>
@@ -1267,7 +1206,7 @@ const scenari = [
                                             <line x1="608" y1="286" x2="606" y2="306" class="inf-rain-drop inf-rain-drop--b" />
                                             <line x1="618" y1="290" x2="620" y2="310" class="inf-rain-drop" />
 
-                                            <g stroke="none" filter="url(#inf3-shadow)" font-family="Inter Variable, Inter, sans-serif">
+                                            <g stroke="none" filter="url(#inf-shadow)" font-family="Inter Variable, Inter, sans-serif">
                                                 <rect x="34" y="28" width="246" height="32" rx="16" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.2" />
                                                 <circle cx="52" cy="44" r="4.5" fill="#DC2626" />
                                                 <text x="64" y="48" fill="#991B1B" font-size="11" font-weight="800">ACQUA E URTO NEL MASSETTO</text>
@@ -1280,23 +1219,23 @@ const scenari = [
                                             <rect x="292" y="335" width="94" height="5" rx="2.5" fill="#3B82F6" opacity="0.46" />
                                             <!-- Infiltrazione attraverso massetto fino al solaio inferiore -->
                                             <line x1="612" y1="344" x2="612" y2="414" stroke="#2563EB" stroke-width="2.4" class="inf-seep-line" />
-                                            <ellipse cx="612" cy="376" rx="48" ry="18" fill="url(#inf3-damp)" />
+                                            <ellipse cx="612" cy="376" rx="48" ry="18" fill="url(#inf-damp)" />
                                             <circle cx="612" cy="382" r="3" fill="#2563EB" class="inf-drip-dot" />
 
                                             <line x1="332" y1="344" x2="332" y2="394" stroke="#2563EB" stroke-width="2.2" class="inf-seep-line" />
-                                            <ellipse cx="382" cy="370" rx="82" ry="16" fill="url(#inf3-damp)" />
-                                            <ellipse cx="216" cy="364" rx="34" ry="14" fill="url(#inf3-damp)" />
+                                            <ellipse cx="382" cy="370" rx="82" ry="16" fill="url(#inf-damp)" />
+                                            <ellipse cx="216" cy="364" rx="34" ry="14" fill="url(#inf-damp)" />
                                         </g>
 
                                         <!-- FASE 2: Diagnosi IR pavimento e massetto -->
                                         <g class="inf-layer layer-diagnosis">
-                                            <circle cx="216" cy="356" r="28" fill="url(#inf3-ir-hot)" class="inf-thermal-spot" />
-                                            <circle cx="332" cy="360" r="32" fill="url(#inf3-ir-hot)" class="inf-thermal-spot" />
-                                            <circle cx="462" cy="368" r="34" fill="url(#inf3-ir-hot)" class="inf-thermal-spot" />
-                                            <circle cx="612" cy="366" r="38" fill="url(#inf3-ir-hot)" class="inf-thermal-spot" />
+                                            <circle cx="216" cy="356" r="28" fill="url(#inf-ir-hot)" class="inf-thermal-spot" />
+                                            <circle cx="332" cy="360" r="32" fill="url(#inf-ir-hot)" class="inf-thermal-spot" />
+                                            <circle cx="462" cy="368" r="34" fill="url(#inf-ir-hot)" class="inf-thermal-spot" />
+                                            <circle cx="612" cy="366" r="38" fill="url(#inf-ir-hot)" class="inf-thermal-spot" />
 
                                             <g class="inf-ir-scanner inf-ir-scanner--low">
-                                                <rect x="108" y="256" width="600" height="106" rx="14" fill="url(#inf3-scan)" stroke="#F59E0B" stroke-width="1.6" />
+                                                <rect x="108" y="256" width="600" height="106" rx="14" fill="url(#inf-scan)" stroke="#F59E0B" stroke-width="1.6" />
                                                 <line x1="114" y1="309" x2="702" y2="309" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.85" />
                                                 <path d="M 108 278 L 108 256 L 130 256 M 686 256 L 708 256 L 708 278 M 108 340 L 108 362 L 130 362 M 686 362 L 708 362 L 708 340" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" />
                                                 <rect x="582" y="266" width="112" height="24" rx="12" fill="#161D2E" />
@@ -1304,10 +1243,10 @@ const scenari = [
                                                 <text x="605" y="282" fill="#FFFFFF" font-family="Inter Variable, Inter, sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.06em">IR · TERMO</text>
                                             </g>
 
-                                            <g filter="url(#inf3-shadow)" font-family="Inter Variable, Inter, sans-serif">
+                                            <g filter="url(#inf-shadow)" font-family="Inter Variable, Inter, sans-serif">
                                                 <rect x="24" y="18" width="170" height="92" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.2" />
                                                 <path d="M 66 84 A 43 43 0 0 1 152 84" fill="none" stroke="#E5E7EB" stroke-width="8.5" stroke-linecap="round" />
-                                                <path d="M 66 84 A 43 43 0 0 1 152 84" fill="none" stroke="url(#inf3-hygro)" stroke-width="8.5" stroke-linecap="round" />
+                                                <path d="M 66 84 A 43 43 0 0 1 152 84" fill="none" stroke="url(#inf-hygro)" stroke-width="8.5" stroke-linecap="round" />
                                                 <g class="inf-hygro-needle">
                                                     <line x1="109" y1="84" x2="109" y2="49" stroke="#1D1D1F" stroke-width="2.8" stroke-linecap="round" />
                                                 </g>
@@ -1334,7 +1273,7 @@ const scenari = [
                                                     </g>
                                                 </g>
                                             </g>
-                                            <g filter="url(#inf3-shadow)" font-family="Inter Variable, Inter, sans-serif">
+                                            <g filter="url(#inf-shadow)" font-family="Inter Variable, Inter, sans-serif">
                                                 <rect x="34" y="28" width="248" height="58" rx="14" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.3" />
                                                 <text x="50" y="51" fill="#0064CC" font-size="10.5" font-weight="800" letter-spacing="0.08em">PRIMER BARRIERA VAPORE</text>
                                                 <text x="50" y="71" fill="#1D1D1F" font-size="13.5" font-weight="800">Consolidamento massetto</text>
@@ -1349,7 +1288,7 @@ const scenari = [
                                         <g class="inf-layer layer-spray">
                                             <g transform="translate(396, 286)">
                                                 <g class="inf-spray-rig--flat">
-                                                    <polygon points="10,16 -10,48 30,48" fill="url(#inf3-spray)" class="inf-spray-cone" />
+                                                    <polygon points="10,16 -10,48 30,48" fill="url(#inf-spray)" class="inf-spray-cone" />
                                                     <path d="M 4 -8 L 18 -8 L 15 12 L 7 12 Z" fill="#161D2E" />
                                                     <rect x="13" y="-2" width="12" height="5" rx="2" fill="#0071E3" />
                                                     <circle cx="11" cy="14" r="2.8" fill="#38BDF8" />
@@ -1360,9 +1299,9 @@ const scenari = [
                                         <!-- Lente stratigrafia pavimentazione sportiva (Fase 4) -->
                                         <g class="inf-layer layer-loupe" font-family="Inter Variable, Inter, sans-serif">
                                             <line x1="176" y1="168" x2="296" y2="334" stroke="#0071E3" stroke-width="1.5" stroke-dasharray="4 3" />
-                                            <g filter="url(#inf3-shadow)">
+                                            <g filter="url(#inf-shadow)">
                                                 <circle cx="144" cy="116" r="60" fill="#FFFFFF" stroke="#161D2E" stroke-width="3" />
-                                                <g clip-path="url(#inf3-loupe)">
+                                                <g clip-path="url(#inf-loupe-116)">
                                                     <rect x="84" y="56" width="120" height="34" fill="#F8FAFC" />
                                                     <rect x="84" y="90" width="120" height="22" fill="#0071E3" />
                                                     <rect x="84" y="112" width="120" height="10" fill="#7DD3FC" />
@@ -1386,11 +1325,11 @@ const scenari = [
                                                 <circle cx="604" cy="332" r="3" class="inf-bounce-drop" />
                                                 <circle cx="622" cy="332" r="3" class="inf-bounce-drop--right" />
                                             </g>
-                                            <g filter="url(#inf3-shadow)" font-family="Inter Variable, Inter, sans-serif">
+                                            <g filter="url(#inf-shadow)" font-family="Inter Variable, Inter, sans-serif">
                                                 <rect x="292" y="356" width="224" height="28" rx="14" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.2" />
                                                 <text x="404" y="374" text-anchor="middle" fill="#166534" font-size="11" font-weight="800">✓ MASSETTO 100% ASCIUTTO</text>
                                             </g>
-                                            <g filter="url(#inf3-shadow)" font-family="Inter Variable, Inter, sans-serif">
+                                            <g filter="url(#inf-shadow)" font-family="Inter Variable, Inter, sans-serif">
                                                 <rect x="34" y="22" width="174" height="142" rx="20" fill="#FFFFFF" stroke="#BBF7D0" stroke-width="1.4" />
                                                 <circle cx="121" cy="82" r="36" fill="none" stroke="#E5E7EB" stroke-width="6" />
                                                 <circle cx="121" cy="82" r="36" fill="none" stroke="#16A34A" stroke-width="6" stroke-linecap="round" transform="rotate(-90 121 82)" class="inf-ring-progress" />
@@ -1406,16 +1345,37 @@ const scenari = [
                     </div>
                 </div>
             </div>
+
+            <!-- Controlli compatti di navigazione fasi dedicati a mobile (dove le frecce laterali sono nascoste) -->
+            <div class="inf-mobile-phase-nav" aria-label="Scorri le fasi dell'animazione">
+                <button
+                    type="button"
+                    class="inf-mobile-phase-btn"
+                    id="inf-mobile-phase-prev"
+                    aria-label="Fase precedente"
+                >
+                    <span aria-hidden="true">←</span> Fase prec.
+                </button>
+                <span class="inf-mobile-phase-indicator" id="inf-mobile-phase-indicator">Fase 01 / 06</span>
+                <button
+                    type="button"
+                    class="inf-mobile-phase-btn"
+                    id="inf-mobile-phase-next"
+                    aria-label="Fase successiva"
+                >
+                    Fase succ. <span aria-hidden="true">→</span>
+                </button>
+            </div>
         </div>
 
-        <!-- Fascia link sempre visibile verso la pagina Servizi (/fondazioni) -->
+        <!-- Fascia link sempre visibile verso la pagina Servizi (/servizi) -->
         <div class="inf-cta-strip">
             <div class="inf-cta-strip-copy">
                 <strong>Vuoi vedere nel dettaglio tutte le aree di intervento e gli schemi tecnici?</strong>
                 <p>Terrazzi e lastrici solari, balconi, tetti, coperture industriali e pavimentazioni continue senza demolizioni.</p>
             </div>
             <div class="inf-cta-strip-actions">
-                <a class="ps-pill-btn ps-pill-btn--solid" href="/fondazioni">
+                <a class="ps-pill-btn ps-pill-btn--solid" href="/servizi">
                     Vai alla pagina Servizi <span aria-hidden="true">→</span>
                 </a>
                 <a class="ps-text-link" href="/preventivo">
@@ -1435,6 +1395,10 @@ const scenari = [
         const scenarioTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-scenario-tab]'));
         const phasePrevBtn = document.getElementById('inf-phase-prev');
         const phaseNextBtn = document.getElementById('inf-phase-next');
+        const mobilePhasePrevBtn = document.getElementById('inf-mobile-phase-prev');
+        const mobilePhaseNextBtn = document.getElementById('inf-mobile-phase-next');
+        const mobilePhaseIndicator = document.getElementById('inf-mobile-phase-indicator');
+        const liveAnnouncer = document.getElementById('inf-live-announcer');
         const nextExamplePill = document.getElementById('inf-next-example-pill');
         const nextExampleName = document.getElementById('inf-next-example-name');
 
@@ -1443,6 +1407,8 @@ const scenari = [
         const playIcon = document.getElementById('inf-play-icon');
         const playLabel = document.getElementById('inf-play-label');
 
+        const SCENARIO_LABELS = ['Tetto e Balconi', 'Capannone Industriale', 'Pavimento Palestra'];
+        const PHASE_LABELS = ['Punti critici', 'Danni', 'Diagnosi', 'Supporto', 'Soluzione', 'Risultato'];
         const NEXT_LABELS = ['Capannone', 'Pavimento Palestra', 'Tetto e Balconi'];
         const PHASE_DURATIONS = [4400, 5400, 4400, 4400, 4800, 5800];
         const TOTAL_PHASES = PHASE_DURATIONS.length;
@@ -1479,30 +1445,46 @@ const scenari = [
             });
         };
 
-        const setPhase = (index: number, resetElapsed = true) => {
+        const syncPanelsInert = () => {
+            slides.forEach((slide, slideIdx) => {
+                const isSlideActive = slideIdx === currentScenario;
+                slide.setAttribute('aria-hidden', String(!isSlideActive));
+                slide.inert = !isSlideActive;
+                const panels = Array.from(slide.querySelectorAll<HTMLElement>('[data-panel]'));
+                panels.forEach((panel, panelIdx) => {
+                    const isPanelActive = panelIdx === currentPhase;
+                    panel.classList.toggle('is-active', isPanelActive);
+                    panel.setAttribute('aria-hidden', String(!(isSlideActive && isPanelActive)));
+                    panel.inert = !(isSlideActive && isPanelActive);
+                });
+            });
+        };
+
+        const announceState = () => {
+            if (!liveAnnouncer) return;
+            const sName = SCENARIO_LABELS[currentScenario] || '';
+            const pName = PHASE_LABELS[currentPhase] || '';
+            liveAnnouncer.textContent = `${sName}: fase ${currentPhase + 1} di ${TOTAL_PHASES}, ${pName}.`;
+        };
+
+        const setPhase = (index: number, resetElapsed = true, announce = false) => {
             currentPhase = ((index % TOTAL_PHASES) + TOTAL_PHASES) % TOTAL_PHASES;
             if (resetElapsed) phaseElapsed = 0;
             card.setAttribute('data-phase', String(currentPhase));
-            slides.forEach((slide) => {
-                const panels = Array.from(slide.querySelectorAll<HTMLElement>('[data-panel]'));
-                panels.forEach((panel, idx) => {
-                    const active = idx === currentPhase;
-                    panel.classList.toggle('is-active', active);
-                    panel.setAttribute('aria-hidden', String(!active));
-                });
-            });
+            syncPanelsInert();
+            if (mobilePhaseIndicator) {
+                mobilePhaseIndicator.textContent = `Fase ${String(currentPhase + 1).padStart(2, '0')} / 0${TOTAL_PHASES}`;
+            }
             renderProgress();
+            if (announce) announceState();
         };
 
-        const setScenario = (index: number) => {
+        const setScenario = (index: number, announce = false) => {
             currentScenario = ((index % TOTAL_SCENARIOS) + TOTAL_SCENARIOS) % TOTAL_SCENARIOS;
             card.setAttribute('data-scenario', String(currentScenario));
             if (track) {
                 track.style.transform = `translateX(-${currentScenario * 100}%)`;
             }
-            slides.forEach((slide, idx) => {
-                slide.setAttribute('aria-hidden', String(idx !== currentScenario));
-            });
             scenarioTabs.forEach((tab, idx) => {
                 const active = idx === currentScenario;
                 tab.classList.toggle('is-active', active);
@@ -1511,8 +1493,7 @@ const scenari = [
             if (nextExampleName) {
                 nextExampleName.textContent = NEXT_LABELS[currentScenario] || 'Prossimo';
             }
-            // Riporta lo scenario appena entrato alla fase iniziale (o fase 1 con reduced-motion)
-            setPhase(prefersReducedMotion ? 1 : 0, true);
+            setPhase(prefersReducedMotion ? 1 : 0, true, announce);
         };
 
         const tick = (now: number) => {
@@ -1528,7 +1509,7 @@ const scenari = [
 
             const duration = PHASE_DURATIONS[currentPhase] || 4600;
             if (phaseElapsed >= duration) {
-                setPhase(currentPhase + 1, true);
+                setPhase(currentPhase + 1, true, false);
             } else {
                 renderProgress();
             }
@@ -1545,24 +1526,24 @@ const scenari = [
         // Click sui tab dei 3 scenari
         scenarioTabs.forEach((tab, idx) => {
             tab.addEventListener('click', () => {
-                setScenario(idx);
+                setScenario(idx, true);
                 ensureLoop();
             });
         });
 
-        // Frecce laterali: scorrono gli stadi dell'animazione (01 -> 02 -> 03 -> 04 -> 05 -> 06)
-        phasePrevBtn?.addEventListener('click', () => {
-            setPhase(currentPhase - 1, true);
+        const stepPhaseBy = (delta: number) => {
+            setPhase(currentPhase + delta, true, true);
             ensureLoop();
-        });
+        };
 
-        phaseNextBtn?.addEventListener('click', () => {
-            setPhase(currentPhase + 1, true);
-            ensureLoop();
-        });
+        // Frecce laterali (desktop) e pulsanti compatti (mobile): scorrono gli stadi 01 -> 06
+        phasePrevBtn?.addEventListener('click', () => stepPhaseBy(-1));
+        phaseNextBtn?.addEventListener('click', () => stepPhaseBy(1));
+        mobilePhasePrevBtn?.addEventListener('click', () => stepPhaseBy(-1));
+        mobilePhaseNextBtn?.addEventListener('click', () => stepPhaseBy(1));
 
         nextExamplePill?.addEventListener('click', () => {
-            setScenario(currentScenario + 1);
+            setScenario(currentScenario + 1, true);
             ensureLoop();
         });
 

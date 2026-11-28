@@ -1,8 +1,12 @@
 """Servizio di notifica su bot Telegram."""
 import html
-import json
+import logging
 from datetime import datetime, timezone
-from typing import Any, Optional
+from typing import Optional
+
+from core.http_client import post_json
+
+logger = logging.getLogger("poliurea.telegram")
 
 
 async def invia_messaggio_telegram(
@@ -11,7 +15,7 @@ async def invia_messaggio_telegram(
     testo_messaggio: str,
 ) -> None:
     if not token or not chat_id:
-        print("Credenziali Telegram mancanti nei secrets del Worker.")
+        logger.warning("Credenziali Telegram mancanti nei secrets del Worker.")
         return
 
     if len(testo_messaggio) > 3900:
@@ -26,48 +30,7 @@ async def invia_messaggio_telegram(
         "parse_mode": "HTML",
     }
 
-    try:
-        try:
-            from pyodide.http import pyfetch
-
-            response = await pyfetch(
-                url,
-                method="POST",
-                headers={"content-type": "application/json"},
-                body=json.dumps(payload),
-            )
-            if not response.ok:
-                print(f"Errore durante l'invio a Telegram: HTTP {response.status}")
-        except ImportError:
-            try:
-                import urllib.request
-
-                req = urllib.request.Request(
-                    url,
-                    data=json.dumps(payload).encode("utf-8"),
-                    headers={"Content-Type": "application/json"},
-                    method="POST",
-                )
-                with urllib.request.urlopen(req, timeout=10):
-                    pass
-            except Exception:
-                from js import Object, fetch
-                from pyodide.ffi import to_js
-
-                headers_js = to_js({"content-type": "application/json"}, dict_converter=Object.fromEntries)
-                options = to_js(
-                    {
-                        "method": "POST",
-                        "headers": headers_js,
-                        "body": json.dumps(payload),
-                    },
-                    dict_converter=Object.fromEntries,
-                )
-                response = await fetch(url, options)
-                if not response.ok:
-                    print(f"Errore durante l'invio a Telegram: HTTP {response.status}")
-    except BaseException as exc:
-        print(f"Errore durante l'invio a Telegram: {exc}")
+    await post_json(url=url, payload=payload, label="Telegram")
 
 
 async def invia_notifica_telegram(

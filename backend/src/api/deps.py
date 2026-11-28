@@ -1,4 +1,5 @@
 """Dipendenze di autenticazione e contesto per FastAPI."""
+import logging
 import secrets
 import time
 from typing import Any, Optional
@@ -8,21 +9,25 @@ from core.config import get_secret, get_session_secret
 from core.database import CloudflareServices, D1Store, get_environment, get_services
 from core.security import valida_token_sessione
 
+logger = logging.getLogger("poliurea.auth")
+
 
 def verifica_credenziali(request: Request) -> str:
     environment = get_environment(request)
     admin_user = get_secret(environment, "ADMIN_USERNAME")
     admin_pass = get_secret(environment, "ADMIN_PASSWORD")
     if not admin_user or not admin_pass:
+        logger.error("Configurazione incompleta: credenziali amministratore mancanti.")
         raise HTTPException(
             status_code=503,
-            detail="Configurare ADMIN_USERNAME e ADMIN_PASSWORD come secrets del Worker.",
+            detail="Servizio temporaneamente non disponibile.",
         )
     session_secret = get_session_secret(environment)
     if not session_secret:
+        logger.error("Configurazione incompleta: chiave di sessione mancante.")
         raise HTTPException(
             status_code=503,
-            detail="Configurare SESSION_SECRET come secret del Worker.",
+            detail="Servizio temporaneamente non disponibile.",
         )
 
     # 1. Verifica tramite Cookie HttpOnly (browser)
@@ -87,9 +92,10 @@ async def verifica_cliente(
     environment = get_environment(request)
     session_secret = get_session_secret(environment)
     if not session_secret:
+        logger.error("Configurazione incompleta: chiave di sessione mancante per verifica cliente.")
         raise HTTPException(
             status_code=503,
-            detail="Configurare ADMIN_PASSWORD o SESSION_SECRET come secret del Worker.",
+            detail="Servizio temporaneamente non disponibile.",
         )
 
     # 1. Verifica tramite Cookie HttpOnly (browser)

@@ -81,3 +81,44 @@ def test_password_complexity_and_email_masking():
     assert valida_complessita_password("Sicura123456", 12) is None
     assert maschera_email("mario.rossi@example.it") == "m***@example.it"
     assert maschera_email("invalid") == "***"
+
+
+def test_email_templates_light_palette_and_escaping():
+    from services.email_templates import (
+        build_chiarimenti_preventivo_email,
+        build_credenziali_cliente_email,
+        build_recupero_password_email,
+    )
+
+    _, html_cred, _ = build_credenziali_cliente_email("<script>x</script>", "a@b.it", "TmpPwd123!")
+    assert "#F5F5F7" in html_cred
+    assert "#09090b" not in html_cred
+    assert "<script>x</script>" not in html_cred
+    assert "&lt;script&gt;x&lt;/script&gt;" in html_cred
+
+    _, html_reset, _ = build_recupero_password_email("Mario", "a@b.it", "https://poliureasystem.it/area-clienti?reset=abc")
+    assert "#0071E3" in html_reset
+    assert "#0b0f17" not in html_reset
+
+    _, html_chiar, _ = build_chiarimenti_preventivo_email("Mario", 10, "Capannoni", "Servono foto")
+    assert "#FFFFFF" in html_chiar
+    assert "#09090b" not in html_chiar
+
+
+def test_risposta_file_sandbox_headers():
+    import asyncio
+    from core.storage import risposta_file
+
+    class DummyObj:
+        async def read(self):
+            return b"\xff\xd8\xff\xe0test"
+
+    class DummyBucket:
+        async def get(self, key):
+            return DummyObj()
+
+    resp = asyncio.run(risposta_file(DummyBucket(), "allegati/foto cantiere?.jpg", "image/jpeg", nome_file="foto cantiere?.jpg"))
+    assert resp.headers.get("content-security-policy") == "default-src 'none'; sandbox"
+    assert resp.headers.get("cross-origin-resource-policy") == "same-origin"
+    assert resp.headers.get("x-content-type-options") == "nosniff"
+    assert resp.headers.get("content-disposition") == 'inline; filename="foto_cantiere_.jpg"'

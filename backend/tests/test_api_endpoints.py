@@ -91,6 +91,8 @@ def test_cors_and_security_headers():
     response = client.get("/health")
     assert response.headers.get("x-content-type-options") == "nosniff"
     assert response.headers.get("x-frame-options") == "DENY"
+    assert response.headers.get("cross-origin-resource-policy") == "same-origin"
+    assert response.headers.get("x-robots-tag") == "noindex, nofollow"
 
 
 def test_recupero_password_no_enumeration():
@@ -194,3 +196,45 @@ def test_preventivo_honeypot_silently_drops_spam():
     response = client.post("/api/preventivo", data=form_data)
     assert response.status_code == 200
     assert response.json()["id_pratica"] == 0
+
+
+def test_preventivo_nuove_aree_intervento():
+    for area in ("Capannoni Industriali", "Pavimenti / Palestre / Box", "Tetti / Coperture"):
+        form_data = {
+            "nome": "Luca Bianchi",
+            "email": "luca@example.com",
+            "telefono": "+39 333 9876543",
+            "comune": "Genova",
+            "tipo_immobile": "Capannone industriale",
+            "area_intervento": area,
+            "situazione": "Manutenzione preventiva",
+            "metratura": "> 150 mq",
+            "consenso": "true",
+        }
+        response = client.post("/api/preventivo", data=form_data)
+        assert response.status_code == 200
+        assert response.json()["id_pratica"] == 123
+
+
+def test_logout_sets_strict_cookie_attributes():
+    response = client.post("/api/auth/logout")
+    assert response.status_code == 200
+    set_cookies = [v for k, v in response.headers.multi_items() if k.lower() == "set-cookie"]
+    assert len(set_cookies) == 2
+    for cookie_hdr in set_cookies:
+        lower = cookie_hdr.lower()
+        assert "httponly" in lower
+        assert "samesite=strict" in lower
+
+
+def test_missing_secret_returns_generic_503():
+    env = MockEnv()
+    env.ADMIN_PASSWORD = ""
+    env.SESSION_SECRET = ""
+    app.state.env = env
+    app.dependency_overrides[get_environment] = lambda: env
+    response = client.get("/api/clienti")
+    assert response.status_code == 503
+    detail = response.json()["detail"]
+    assert "ADMIN_PASSWORD" not in detail
+    assert "SESSION_SECRET" not in detail

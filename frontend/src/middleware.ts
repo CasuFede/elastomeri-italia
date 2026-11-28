@@ -7,6 +7,16 @@ export const onRequest = defineMiddleware(async ({ request, url }, next) => {
     return next();
   }
 
+  // Redirect permanente 301 dalla vecchia rotta /fondazioni -> /servizi
+  if (
+    (request.method === 'GET' || request.method === 'HEAD') &&
+    (url.pathname === '/fondazioni' || url.pathname === '/fondazioni/')
+  ) {
+    const dest = new URL(url.toString());
+    dest.pathname = '/servizi';
+    return Response.redirect(dest.toString(), 301);
+  }
+
   // Canonicalizzazione URL: redirect 301 da /percorso/ a /percorso (evita pagine duplicate SEO)
   if (
     (request.method === 'GET' || request.method === 'HEAD') &&
@@ -58,11 +68,13 @@ export const onRequest = defineMiddleware(async ({ request, url }, next) => {
   headers.set('X-Content-Type-Options', 'nosniff');
   headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  headers.set('Cross-Origin-Opener-Policy', 'same-origin');
+  headers.set('Cross-Origin-Resource-Policy', 'same-origin');
 
-  // Content-Security-Policy (CSP) restrittiva: solo risorse first-party
+  // Content-Security-Policy (CSP) restrittiva: solo script e risorse first-party (zero unsafe-inline su script-src)
   const csp = [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline'",
+    "script-src 'self'",
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",
     "media-src 'self' blob:",
@@ -74,20 +86,33 @@ export const onRequest = defineMiddleware(async ({ request, url }, next) => {
   ].join('; ');
   headers.set('Content-Security-Policy', csp);
 
-  // Evita caching locale/condiviso su rotte riservate e API autenticate
+  // Evita caching locale/condiviso e indicizzazione su rotte riservate, API e 404
   const isPrivateRoute =
     url.pathname === '/admin' ||
     url.pathname.startsWith('/admin/') ||
     url.pathname === '/area-clienti' ||
     url.pathname.startsWith('/area-clienti/') ||
     url.pathname === '/accesso-preventivi' ||
-    url.pathname.startsWith('/api/preventivi') ||
-    url.pathname.startsWith('/api/clienti') ||
-    url.pathname.startsWith('/api/area-clienti') ||
-    url.pathname.startsWith('/api/auth/');
+    url.pathname === '/api' ||
+    url.pathname.startsWith('/api/');
   if (isPrivateRoute) {
-    headers.set('Cache-Control', 'no-store, private');
-    headers.set('Pragma', 'no-cache');
+    headers.set('X-Robots-Tag', 'noindex, nofollow');
+    if (
+      url.pathname === '/admin' ||
+      url.pathname.startsWith('/admin/') ||
+      url.pathname === '/area-clienti' ||
+      url.pathname.startsWith('/area-clienti/') ||
+      url.pathname === '/accesso-preventivi' ||
+      url.pathname.startsWith('/api/preventivi') ||
+      url.pathname.startsWith('/api/clienti') ||
+      url.pathname.startsWith('/api/area-clienti') ||
+      url.pathname.startsWith('/api/auth/')
+    ) {
+      headers.set('Cache-Control', 'no-store, private');
+      headers.set('Pragma', 'no-cache');
+    }
+  } else if (response.status === 404) {
+    headers.set('X-Robots-Tag', 'noindex, nofollow');
   }
 
   // Strict-Transport-Security (HSTS) se in HTTPS

@@ -47,6 +47,7 @@ async def _stream_lavoro_media(request, env, lavoro_id: int, media_id: int, is_p
         "X-Content-Type-Options": "nosniff",
         "X-Frame-Options": "DENY",
         "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Cross-Origin-Resource-Policy": "same-origin",
     }
 
     range_header = request.headers.get("range")

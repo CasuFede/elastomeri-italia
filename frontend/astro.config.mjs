@@ -16,7 +16,10 @@ export default defineConfig({
   session: false,
 
   vite: {
-    plugins: [tailwindcss()]
+    plugins: [tailwindcss()],
+    build: {
+      assetsInlineLimit: 0
+    }
   },
 
   integrations: [

@@ -1,4 +1,5 @@
 """Router per autenticazione Admin, Cliente e gestione sessioni."""
+import logging
 import secrets
 import time
 from datetime import datetime, timezone
@@ -6,7 +7,7 @@ from urllib.parse import quote
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request, Response
 
 from api.deps import verifica_credenziali
-from core.config import TOKEN_SESSIONE_DURATA, get_secret, get_session_secret
+from core.config import PASSWORD_MIN_LENGTH, TOKEN_SESSIONE_DURATA, get_secret, get_session_secret
 from core.database import CloudflareServices, D1Store, get_environment, get_services
 from core.rate_limit import (
     get_client_ip,
@@ -33,6 +34,7 @@ from services.email import invia_email_recupero_password_cliente
 from services.telegram import invia_notifica_recupero_telegram
 
 router = APIRouter(prefix="/auth", tags=["Autenticazione"])
+logger = logging.getLogger("poliurea.auth")
 
 
 def _store_opzionale(request: Request) -> D1Store | None:
@@ -69,9 +71,10 @@ async def login_admin(
     admin_user = get_secret(environment, "ADMIN_USERNAME")
     admin_pass = get_secret(environment, "ADMIN_PASSWORD")
     if not admin_user or not admin_pass:
+        logger.error("Configurazione incompleta: credenziali admin non configurate.")
         raise HTTPException(
             status_code=503,
-            detail="Configurare ADMIN_USERNAME e ADMIN_PASSWORD come secrets del Worker.",
+            detail="Servizio temporaneamente non disponibile.",
         )
     user_ok = secrets.compare_digest(
         dati.username.strip().encode("utf-8"), admin_user.encode("utf-8")
@@ -86,9 +89,10 @@ async def login_admin(
     await reset_failures_d1(store, "admin_login", ip)
     session_secret = get_session_secret(environment)
     if not session_secret:
+        logger.error("Configurazione incompleta: chiave di sessione mancante in login admin.")
         raise HTTPException(
             status_code=503,
-            detail="Configurare SESSION_SECRET come secret del Worker.",
+            detail="Servizio temporaneamente non disponibile.",
         )
     token = crea_token_sessione("admin", admin_user, session_secret)
     is_secure = is_secure_request(request, environment)
@@ -136,9 +140,10 @@ async def login_cliente(
     environment = get_environment(request)
     session_secret = get_session_secret(environment)
     if not session_secret:
+        logger.error("Configurazione incompleta: chiave di sessione mancante in login cliente.")
         raise HTTPException(
             status_code=503,
-            detail="Configurare ADMIN_PASSWORD o SESSION_SECRET come secret del Worker.",
+            detail="Servizio temporaneamente non disponibile.",
         )
     secret_cliente = f"{session_secret}:{cliente['password_hash']}"
     token = crea_token_sessione("cliente", str(cliente["id"]), secret_cliente)
@@ -263,16 +268,17 @@ async def conferma_reset_password_cliente(
         )
 
     nuova_pwd = dati.password.strip()
-    errore_pwd = valida_complessita_password(nuova_pwd, lunghezza_minima=8)
+    errore_pwd = valida_complessita_password(nuova_pwd, lunghezza_minima=PASSWORD_MIN_LENGTH)
     if errore_pwd:
         raise HTTPException(status_code=422, detail=errore_pwd)
 
     environment = get_environment(request)
     session_secret = get_session_secret(environment)
     if not session_secret:
+        logger.error("Configurazione incompleta: chiave di sessione mancante in login cliente.")
         raise HTTPException(
             status_code=503,
-            detail="Configurare ADMIN_PASSWORD o SESSION_SECRET come secret del Worker.",
+            detail="Servizio temporaneamente non disponibile.",
         )
 
     parti = dati.token.strip().split(":")
@@ -327,7 +333,20 @@ async def conferma_reset_password_cliente(
 
 
 @router.post("/logout")
-async def logout(response: Response):
-    response.delete_cookie(key="poliurea_admin_session", path="/")
-    response.delete_cookie(key="poliurea_client_session", path="/")
+async def logout(request: Request, response: Response):
+    is_secure = is_secure_request(request, get_environment(request))
+    response.delete_cookie(
+        key="poliurea_admin_session",
+        path="/",
+        httponly=True,
+        samesite="strict",
+        secure=is_secure,
+    )
+    response.delete_cookie(
+        key="poliurea_client_session",
+        path="/",
+        httponly=True,
+        samesite="strict",
+        secure=is_secure,
+    )
     return {"status": "success", "message": "Disconnessione completata"}

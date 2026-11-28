@@ -76,19 +76,46 @@ async def _leggi_range_da_r2(
         return full[start : start + length]
 
 
-async def risposta_file(bucket: Any, key: str, tipo_mime: str) -> Response:
+_SAFE_INLINE_MIMES = {
+    "image/jpeg",
+    "image/png",
+    "image/webp",
+    "image/gif",
+    "application/pdf",
+}
+
+
+def _sanitizza_nome_file(nome: str) -> str:
+    base = (nome or "allegato").rsplit("/", 1)[-1].rsplit("\\", 1)[-1]
+    pulito = re.sub(r"[^A-Za-z0-9._-]", "_", base).strip("._")
+    return (pulito or "allegato")[:120]
+
+
+async def risposta_file(
+    bucket: Any,
+    key: str,
+    tipo_mime: str,
+    nome_file: Optional[str] = None,
+) -> Response:
     contenuto = await leggi_da_r2(bucket, key)
     if contenuto is None:
         raise HTTPException(status_code=404, detail="File non disponibile.")
+    is_lavoro = key.startswith("lavori/")
     headers = {
         "X-Content-Type-Options": "nosniff",
+        "Cross-Origin-Resource-Policy": "same-origin",
+        "Content-Security-Policy": "default-src 'none'; sandbox",
         "Accept-Ranges": "bytes",
         "Cache-Control": (
             "public, max-age=86400, immutable"
-            if key.startswith("lavori/")
-            else "private, no-cache"
+            if is_lavoro
+            else "private, no-store"
         ),
     }
+    if not is_lavoro:
+        safe_name = _sanitizza_nome_file(nome_file or key)
+        disp = "inline" if (tipo_mime or "").lower() in _SAFE_INLINE_MIMES else "attachment"
+        headers["Content-Disposition"] = f'{disp}; filename="{safe_name}"'
     return Response(content=contenuto, media_type=tipo_mime, headers=headers)
 
 

@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" fill="none">
+    <defs>
+        <pattern id="pavGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+            <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.7" opacity="0.65" />
+        </pattern>
+        <pattern id="pavConcrete" width="14" height="14" patternUnits="userSpaceOnUse">
+            <rect width="14" height="14" fill="#E2E8F0" />
+            <circle cx="3" cy="4" r="0.9" fill="#94A3B8" />
+            <circle cx="10" cy="10" r="1" fill="#94A3B8" />
+            <circle cx="11" cy="3" r="0.7" fill="#CBD5E1" />
+        </pattern>
+        <pattern id="pavWall" width="18" height="12" patternUnits="userSpaceOnUse">
+            <rect width="18" height="12" fill="#F1F5F9" />
+            <path d="M 0 6 H 18 M 9 0 V 6 M 0 6 V 12" stroke="#CBD5E1" stroke-width="0.8" />
+        </pattern>
+        <radialGradient id="pavBgGlow" cx="54%" cy="50%" r="54%">
+            <stop offset="0%" stop-color="#0071E3" stop-opacity="0.055" />
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+        </radialGradient>
+        <clipPath id="pavLoupeClip">
+            <circle cx="662" cy="126" r="56" />
+        </clipPath>
+        <filter id="pavShadow" x="-14%" y="-14%" width="128%" height="134%">
+            <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0F172A" flood-opacity="0.10" />
+        </filter>
+    </defs>
+
+    <rect width="800" height="500" fill="#FFFFFF" />
+    <rect width="800" height="500" fill="url(#pavBgGlow)" />
+    <rect width="800" height="500" fill="url(#pavGrid)" />
+
+    <!-- =================================================================
+         SEZIONE ARCHITETTONICA: PAVIMENTO CONTINUO PALESTRA / BOX / INDUSTRIA
+         ================================================================= -->
+    <g>
+        <!-- Pareti perimetrali palestra / ambiente interno -->
+        <rect x="52" y="176" width="44" height="284" fill="url(#pavWall)" stroke="#64748B" stroke-width="1.8" />
+        <rect x="704" y="176" width="44" height="284" fill="url(#pavWall)" stroke="#64748B" stroke-width="1.8" />
+
+        <!-- Ambiente interno pulito -->
+        <rect x="96" y="176" width="608" height="174" fill="#F8FAFC" />
+
+        <!-- Elementi stilizzati palestra: rastrelliera pesi / bilanciere / segnaletica campo -->
+        <g opacity="0.88">
+            <!-- Bilanciere con dischi -->
+            <line x1="168" y1="316" x2="292" y2="316" stroke="#475569" stroke-width="3.5" stroke-linecap="round" />
+            <rect x="180" y="294" width="12" height="44" rx="3" fill="#1E293B" />
+            <rect x="195" y="300" width="9" height="32" rx="2" fill="#334155" />
+            <rect x="268" y="294" width="12" height="44" rx="3" fill="#1E293B" />
+            <rect x="256" y="300" width="9" height="32" rx="2" fill="#334155" />
+
+            <!-- Attrezzo / panca fitness -->
+            <rect x="366" y="308" width="110" height="10" rx="4" fill="#334155" />
+            <line x1="382" y1="318" x2="376" y2="342" stroke="#475569" stroke-width="4" stroke-linecap="round" />
+            <line x1="460" y1="318" x2="466" y2="342" stroke="#475569" stroke-width="4" stroke-linecap="round" />
+
+            <!-- Kettlebell / carico puntuale -->
+            <circle cx="566" cy="328" r="14" fill="#1E293B" />
+            <path d="M 558 316 C 558 306 574 306 574 316" fill="none" stroke="#1E293B" stroke-width="3.5" />
+        </g>
+
+        <!-- Massetto / Soletta in calcestruzzo esistente -->
+        <rect x="96" y="366" width="608" height="94" fill="url(#pavConcrete)" stroke="#64748B" stroke-width="1.8" />
+        <text x="400" y="420" text-anchor="middle" fill="#334155" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="0.04em">SOLETTA IN CALCESTRUZZO LEVIGATA · BARRIERA AL VAPORE</text>
+
+        <!-- =================================================================
+             STRATIGRAFIA CONTINUA: PRIMER EPOSSIDICO + POLIUREA ELASTICA + TOPCOAT
+             ================================================================= -->
+        <!-- Primer epossidico barriera vapore (#7DD3FC) -->
+        <path d="M 99 306 L 99 354 Q 99 362 108 362 L 692 362 Q 701 362 701 354 L 701 306" fill="none" stroke="#7DD3FC" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+        <!-- Corpo elastomerico continuo Poliurea anti-urto (#0071E3) -->
+        <path d="M 99 306 L 99 350 Q 99 357 108 357 L 692 357 Q 701 357 701 350 L 701 306" fill="none" stroke="#0071E3" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+        <!-- Finitura antiscivolo & igienica lavabile (#38BDF8) -->
+        <path d="M 106 353 L 694 353" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" />
+
+        <!-- Frecce assorbimento urti e carichi -->
+        <g stroke="#0071E3" stroke-width="2" stroke-linecap="round">
+            <line x1="230" y1="262" x2="230" y2="284" />
+            <polygon points="224,280 230,290 236,280" fill="#0071E3" stroke="none" />
+            <line x1="566" y1="274" x2="566" y2="296" />
+            <polygon points="560,292 566,302 572,292" fill="#0071E3" stroke="none" />
+        </g>
+    </g>
+
+    <!-- =================================================================
+         CALLOUT PULITI + LENTE STRATIGRAFICA
+         ================================================================= -->
+    <g font-family="Inter, system-ui, sans-serif">
+        <!-- Pill Sguscia perimetrale -->
+        <line x1="152" y1="266" x2="104" y2="322" stroke="#0071E3" stroke-width="1.4" stroke-dasharray="3 2" />
+        <g filter="url(#pavShadow)">
+            <rect x="108" y="216" width="166" height="44" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.2" />
+            <text x="191" y="235" text-anchor="middle" fill="#0064CC" font-size="9.5" font-weight="800">SGUSCIA CONTINUA</text>
+            <text x="191" y="251" text-anchor="middle" fill="#1D1D1F" font-size="11.5" font-weight="700">Zero fughe · Lavabile</text>
+        </g>
+
+        <!-- Pill centrale pavimentazione -->
+        <g filter="url(#pavShadow)">
+            <rect x="254" y="246" width="292" height="32" rx="16" fill="#0071E3" />
+            <text x="400" y="266" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800" letter-spacing="0.03em">PAVIMENTO CONTINUO ANTI-URTO &amp; ANTISCIVOLO</text>
+        </g>
+
+        <!-- Lente Stratigrafia -->
+        <line x1="612" y1="154" x2="496" y2="352" stroke="#0071E3" stroke-width="1.5" stroke-dasharray="4 3" />
+        <g filter="url(#pavShadow)">
+            <circle cx="662" cy="126" r="60" fill="#FFFFFF" stroke="#161D2E" stroke-width="2.8" />
+            <g clip-path="url(#pavLoupeClip)">
+                <rect x="602" y="66" width="120" height="28" fill="#F8FAFC" />
+                <rect x="602" y="94" width="120" height="8" fill="#38BDF8" />
+                <rect x="602" y="102" width="120" height="22" fill="#0071E3" />
+                <rect x="602" y="124" width="120" height="11" fill="#7DD3FC" />
+                <rect x="602" y="135" width="120" height="52" fill="#94A3B8" />
+                <text x="662" y="117" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="800">Poliurea + Antiscivolo</text>
+                <text x="662" y="156" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">Soletta calcestruzzo</text>
+            </g>
+            <circle cx="662" cy="126" r="56" fill="none" stroke="#0071E3" stroke-width="1.4" opacity="0.35" />
+        </g>
+        <text x="662" y="202" text-anchor="middle" fill="#1D1D1F" font-size="10.5" font-weight="800">RESISTE A URTI E CARICHI</text>
+
+        <!-- Card Header Principale -->
+        <g transform="translate(28, 22)" filter="url(#pavShadow)">
+            <rect width="388" height="104" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.3" />
+            <rect x="18" y="16" width="210" height="22" rx="11" fill="#E8F2FC" />
+            <text x="123" y="31" text-anchor="middle" fill="#0064CC" font-size="10.5" font-weight="800" letter-spacing="0.08em">04 · PALESTRE, BOX E INDUSTRIA</text>
+            <text x="18" y="65" fill="#1D1D1F" font-size="20" font-weight="800">Pavimentazioni Continue</text>
+            <text x="18" y="88" fill="#52525B" font-size="13" font-weight="600">Impermeabili, igieniche e resistenti a pesi e abrasioni</text>
+        </g>
+
+        <!-- Badge verde Prestazioni -->
+        <g transform="translate(432, 22)" filter="url(#pavShadow)">
+            <rect width="152" height="104" rx="16" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="1.3" />
+            <text x="76" y="42" text-anchor="middle" fill="#166534" font-size="10.5" font-weight="800" letter-spacing="0.06em">ZERO FUGHE</text>
+            <text x="76" y="74" text-anchor="middle" fill="#15803D" font-size="23" font-weight="800">Anti-urto</text>
+            <text x="76" y="93" text-anchor="middle" fill="#166534" font-size="11" font-weight="700">✓ Igienico &amp; carrabile</text>
+        </g>
+    </g>
+</svg>

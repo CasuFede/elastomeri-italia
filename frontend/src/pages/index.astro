@@ -1,8 +1,8 @@
 ---
-import { env } from 'cloudflare:workers';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import InfiltrationShowcase from '../components/InfiltrationShowcase.astro';
 import { metodiOperativi } from '../data/metodi';
+import { fetchLavoriPubblici } from '../lib/lavori-api';
 
 interface HomeWorkPreview {
     id: string;
@@ -22,60 +22,24 @@ interface HomeWorkPreview {
     totVideo: number;
 }
 
-let cantieriInEvidenza: HomeWorkPreview[] = [];
-try {
-    const api = (env as unknown as { API?: { fetch: (req: Request) => Promise<Response> } })?.API;
-    const reqUrl = new URL('/api/lavori', Astro.url.origin).toString();
-    const res =
-        api && typeof api.fetch === 'function'
-            ? await api.fetch(new Request(reqUrl, { method: 'GET' }))
-            : await fetch(reqUrl);
-    if (res.ok) {
-        const body = (await res.json()) as {
-            dati?: Array<{
-                id: number;
-                titolo: string;
-                categoria?: string;
-                localita?: string;
-                superficie_mq?: number;
-                supporto?: string;
-                ciclo_sistema?: string;
-                armatura?: string;
-                descrizione?: string;
-                immagine_url?: string;
-                foto_prima?: Array<{ url: string; alt?: string }>;
-                foto_dopo?: Array<{ url: string; alt?: string }>;
-                video_dopo?: Array<{ id: number }>;
-            }>;
-        };
-        if (Array.isArray(body?.dati)) {
-            cantieriInEvidenza = body.dati.slice(0, 2).map((item) => {
-                const prima = item.foto_prima ?? [];
-                const dopo = item.foto_dopo ?? [];
-                const video = item.video_dopo ?? [];
-                return {
-                    id: `cantiere-${item.id}`,
-                    titolo: item.titolo,
-                    categoria: item.categoria || 'Impermeabilizzazioni',
-                    localita: item.localita || 'Genova e Liguria',
-                    superficieMq: Number(item.superficie_mq || 0),
-                    supporto: item.supporto || '',
-                    cicloSistema: item.ciclo_sistema || '',
-                    armatura: item.armatura || '',
-                    descrizione: item.descrizione || '',
-                    fotoPrimaUrl: prima[0]?.url || '',
-                    fotoPrimaAlt: prima[0]?.alt || `Prima dell'intervento: ${item.titolo}`,
-                    fotoDopoUrl: dopo[0]?.url || item.immagine_url || '',
-                    fotoDopoAlt: dopo[0]?.alt || `Risultato finale: ${item.titolo}`,
-                    totFoto: prima.length + dopo.length || (item.immagine_url ? 1 : 0),
-                    totVideo: video.length,
-                };
-            });
-        }
-    }
-} catch {
-    cantieriInEvidenza = [];
-}
+const lavoriPubblici = await fetchLavoriPubblici(Astro.url.origin);
+const cantieriInEvidenza: HomeWorkPreview[] = lavoriPubblici.slice(0, 2).map((item) => ({
+    id: item.id,
+    titolo: item.titolo,
+    categoria: item.categoria,
+    localita: item.localita,
+    superficieMq: item.superficieMq,
+    supporto: item.supporto,
+    cicloSistema: item.cicloSistema,
+    armatura: item.armatura,
+    descrizione: item.riepilogo,
+    fotoPrimaUrl: item.fotoPrima[0]?.src || '',
+    fotoPrimaAlt: item.fotoPrima[0]?.alt || `Prima dell'intervento: ${item.titolo}`,
+    fotoDopoUrl: item.fotoDopo[0]?.src || '',
+    fotoDopoAlt: item.fotoDopo[0]?.alt || `Risultato finale: ${item.titolo}`,
+    totFoto: item.fotoPrima.length + item.fotoDopo.length,
+    totVideo: item.videoDopo?.length ?? 0,
+}));
 
 const vantaggiPoliurea = [
     {
@@ -187,7 +151,7 @@ const faqStructuredData = [
 
 <SiteLayout
     title="Poliurea System | Impermeabilizzazioni Genova e Liguria"
-    description="Impermeabilizzazioni senza demolizioni a Genova e in Liguria per terrazzi, tetti, lastrici solari e fondazioni: poliurea pura a caldo, applicazioni manuali e bituminoso armato Remat."
+    description="Impermeabilizzazioni senza demolizioni a Genova e in Liguria per terrazzi, balconi, tetti, capannoni industriali e pavimentazioni continue: poliurea pura a caldo, cicli manuali e bituminoso Remat."
     extraStructuredData={faqStructuredData}
 >
     <!-- HERO SECTION -->
@@ -195,6 +159,8 @@ const faqStructuredData = [
         <!-- Immagine di base sempre presente sotto al video (evita schermate nere o icone play su iOS Risparmio Energetico) -->
         <img
             src="/images/hero-capannone-poliurea-bianca.webp"
+            srcset="/images/hero-capannone-poliurea-bianca-640w.webp 640w, /images/hero-capannone-poliurea-bianca.webp 1376w"
+            sizes="100vw"
             alt="Tecnico Poliurea System in tuta bianca mentre spruzza poliurea bianca sulla copertura di un capannone industriale"
             width="1376"
             height="768"
@@ -606,7 +572,7 @@ const faqStructuredData = [
         </div>
     </section>
 
-    <script is:inline>
+    <script>
         (() => {
             // Avvio affidabile del video Hero su iOS Safari e Android (senza mai mostrare il tasto Play nativo)
             const heroVideo = document.getElementById('hero-bg-video');
@@ -681,11 +647,11 @@ const faqStructuredData = [
             const stage = document.getElementById('polyurea-stage');
             const prevBtn = document.getElementById('polyurea-prev');
             const nextBtn = document.getElementById('polyurea-next');
-            const dots = Array.from(document.querySelectorAll('#polyurea-dots .ps-carousel-dot'));
+            const dots = Array.from(document.querySelectorAll<HTMLElement>('#polyurea-dots .ps-carousel-dot'));
             if (track && stage) {
-                const cards = Array.from(track.querySelectorAll('.ps-card'));
+                const cards = Array.from(track.querySelectorAll<HTMLElement>('.ps-card'));
                 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                let autoTimer = null;
+                let autoTimer: number | null = null;
                 let userPaused = false;
                 let inView = false;
 
@@ -722,7 +688,7 @@ const faqStructuredData = [
                     });
                 };
 
-                const scrollByCards = (dir) => {
+                const scrollByCards = (dir: number) => {
                     const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
                     const step = getStep();
                     const maxIdx = Math.max(0, Math.round(maxScroll / step));
@@ -738,7 +704,7 @@ const faqStructuredData = [
                 };
 
                 const stopAuto = () => {
-                    if (autoTimer) {
+                    if (autoTimer !== null) {
                         window.clearInterval(autoTimer);
                         autoTimer = null;
                     }
@@ -754,11 +720,11 @@ const faqStructuredData = [
                     }, 4200);
                 };
 
-                let resumeTimeout = null;
+                let resumeTimeout: number | null = null;
                 const pauseTemporarily = (ms = 8000) => {
                     userPaused = true;
                     stopAuto();
-                    if (resumeTimeout) window.clearTimeout(resumeTimeout);
+                    if (resumeTimeout !== null) window.clearTimeout(resumeTimeout);
                     resumeTimeout = window.setTimeout(() => {
                         userPaused = false;
                         startAuto();

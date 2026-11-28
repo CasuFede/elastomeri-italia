@@ -4,7 +4,13 @@ from typing import Any
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request, Response
 
-from core.config import STATI_PREVENTIVO, TOKEN_SESSIONE_DURATA, get_secret, get_session_secret
+from core.config import (
+    PASSWORD_MIN_LENGTH,
+    STATI_PREVENTIVO,
+    TOKEN_SESSIONE_DURATA,
+    get_secret,
+    get_session_secret,
+)
 from core.database import (
     CloudflareServices,
     D1Store,
@@ -81,7 +87,7 @@ async def crea_cliente(
     if not password:
         password = genera_password_casuale(14)
     else:
-        errore_pwd = valida_complessita_password(password, lunghezza_minima=12)
+        errore_pwd = valida_complessita_password(password, lunghezza_minima=PASSWORD_MIN_LENGTH)
         if errore_pwd:
             raise HTTPException(status_code=422, detail=errore_pwd)
     store = D1Store(services.database)
@@ -125,7 +131,7 @@ async def reimposta_password_cliente(
     services: CloudflareServices = Depends(get_services),
 ):
     nuova_pwd = dati.password.strip()
-    errore_pwd = valida_complessita_password(nuova_pwd, lunghezza_minima=12)
+    errore_pwd = valida_complessita_password(nuova_pwd, lunghezza_minima=PASSWORD_MIN_LENGTH)
     if errore_pwd:
         raise HTTPException(status_code=422, detail=errore_pwd)
     store = D1Store(services.database)
@@ -252,6 +258,7 @@ async def leggi_allegato_cliente(
         services.uploads,
         f"allegati/{allegato['nome_file']}",
         allegato["tipo_mime"],
+        nome_file=allegato["nome_file"],
     )
 
 
@@ -264,7 +271,7 @@ async def cambia_password_cliente(
     services: CloudflareServices = Depends(get_services),
 ):
     nuova_pwd = dati.password.strip()
-    errore_pwd = valida_complessita_password(nuova_pwd, lunghezza_minima=8)
+    errore_pwd = valida_complessita_password(nuova_pwd, lunghezza_minima=PASSWORD_MIN_LENGTH)
     if errore_pwd:
         raise HTTPException(status_code=422, detail=errore_pwd)
 

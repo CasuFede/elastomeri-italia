@@ -43,6 +43,8 @@ import { metodiOperativi, confrontoMetodi } from '../data/metodi';
                 <div class="method-visual-media">
                     <img
                         src={metodo.immagine}
+                        srcset={`${metodo.immagineSmall} 640w, ${metodo.immagine} 1280w`}
+                        sizes="(max-width: 768px) 100vw, 560px"
                         alt={metodo.immagineAlt}
                         width="1280"
                         height="800"

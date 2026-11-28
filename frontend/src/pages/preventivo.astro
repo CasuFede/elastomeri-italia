@@ -1,12 +1,12 @@
 ---
 export const prerender = true;
-import '../styles/global.css';
 import SiteLayout from '../layouts/SiteLayout.astro';
 ---
 
 <SiteLayout
-    title="Preventivo Impermeabilizzazione Genova e Liguria | Poliurea"
-    description="Richiedi un sopralluogo diagnostico gratuito a Genova e in Liguria per terrazzi, tetti e coperture. Risposta garantita entro 24 ore per poliurea a caldo, cicli manuali e bituminosi Remat."
+    title="Preventivo Gratuito | Poliurea System"
+    description="Richiedi un sopralluogo diagnostico gratuito a Genova e in Liguria per terrazzi, balconi, tetti, capannoni e pavimentazioni continue. Risposta garantita entro 24 ore."
+    ogImageAlt="Richiedi un preventivo e sopralluogo gratuito Poliurea System a Genova e in Liguria"
     activePath="/preventivo"
     breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Richiedi un preventivo', path: '/preventivo' }]}
 >
@@ -79,23 +79,23 @@ import SiteLayout from '../layouts/SiteLayout.astro';
                             </span>
                             <span class="choice-text"><span class="choice-title">Terrazzi<br />e balconi</span></span>
                         </button>
-                        <button class="choice-card" type="button" data-choice="area_intervento" data-value="Tetti / Sottotetto" aria-pressed="false">
+                        <button class="choice-card" type="button" data-choice="area_intervento" data-value="Tetti / Coperture" aria-pressed="false">
                             <span class="choice-icon" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12 12 4l10 8" /><path d="M5 10v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9" /><path d="M9 20v-6h6v6" /></svg>
                             </span>
-                            <span class="choice-text"><span class="choice-title">Tetti<br />e sottotetto</span></span>
+                            <span class="choice-text"><span class="choice-title">Tetti<br />e coperture</span></span>
                         </button>
-                        <button class="choice-card" type="button" data-choice="area_intervento" data-value="Fondazioni / Cantine" aria-pressed="false">
+                        <button class="choice-card" type="button" data-choice="area_intervento" data-value="Capannoni Industriali" aria-pressed="false">
                             <span class="choice-icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20" /><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" /><path d="M9 13h6M9 17h6" /></svg>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /><path d="M17 18h1M12 18h1M7 18h1" /></svg>
                             </span>
-                            <span class="choice-text"><span class="choice-title">Fondazioni<br />e cantine</span></span>
+                            <span class="choice-text"><span class="choice-title">Capannoni<br />industriali</span></span>
                         </button>
-                        <button class="choice-card" type="button" data-choice="area_intervento" data-value="Altro" aria-pressed="false">
+                        <button class="choice-card" type="button" data-choice="area_intervento" data-value="Pavimenti / Palestre / Box" aria-pressed="false">
                             <span class="choice-icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 8v8M8 12h8" /></svg>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 12h18M12 4v16" /></svg>
                             </span>
-                            <span class="choice-text"><span class="choice-title">Altro</span></span>
+                            <span class="choice-text"><span class="choice-title">Pavimenti,<br />palestre e box</span></span>
                         </button>
                     </div>
                     <p class="field-error" id="choice-error-2" aria-live="polite"></p>
@@ -301,29 +301,29 @@ import SiteLayout from '../layouts/SiteLayout.astro';
         <p class="page-footnote mt-4"><span aria-hidden="true">✓</span> Sopralluogo diagnostico gratuito <span>·</span> Nessun impegno <span>·</span> Consulenza qualificata</p>
     </section>
 
-    <script is:inline>
-        const form = document.querySelector('#form-preventivo');
-        const steps = [...document.querySelectorAll('.wizard-step')];
-        const progress = document.querySelector('.progress-track');
-        const progressFill = document.querySelector('#progress-fill');
-        const stepLabel = document.querySelector('#step-label');
-        const backBtn = document.querySelector('#back-btn');
-        const nextBtn = document.querySelector('#next-btn');
-        const submitBtn = document.querySelector('#submit-btn');
-        const fileInput = document.querySelector('#foto');
-        const previewGrid = document.querySelector('#preview-grid');
-        const uploadList = document.querySelector('#upload-list');
-        const uploadError = document.querySelector('#upload-error');
-        const formError = document.querySelector('#form-error');
-        const uploadZone = document.querySelector('.upload-zone');
-        const emailInput = document.querySelector('#email');
-        const emailError = document.querySelector('#email-error');
-        const telefonoInput = document.querySelector('#telefono');
-        const telefonoError = document.querySelector('#telefono-error');
+    <script>
+        const form = document.querySelector<HTMLFormElement>('#form-preventivo')!;
+        const steps = Array.from(document.querySelectorAll<HTMLElement>('.wizard-step'));
+        const progress = document.querySelector<HTMLElement>('.progress-track')!;
+        const progressFill = document.querySelector<HTMLElement>('#progress-fill')!;
+        const stepLabel = document.querySelector<HTMLElement>('#step-label')!;
+        const backBtn = document.querySelector<HTMLButtonElement>('#back-btn')!;
+        const nextBtn = document.querySelector<HTMLButtonElement>('#next-btn')!;
+        const submitBtn = document.querySelector<HTMLButtonElement>('#submit-btn')!;
+        const fileInput = document.querySelector<HTMLInputElement>('#foto')!;
+        const previewGrid = document.querySelector<HTMLElement>('#preview-grid')!;
+        const uploadList = document.querySelector<HTMLElement>('#upload-list')!;
+        const uploadError = document.querySelector<HTMLElement>('#upload-error')!;
+        const formError = document.querySelector<HTMLElement>('#form-error')!;
+        const uploadZone = document.querySelector<HTMLElement>('.upload-zone')!;
+        const emailInput = document.querySelector<HTMLInputElement>('#email')!;
+        const emailError = document.querySelector<HTMLElement>('#email-error')!;
+        const telefonoInput = document.querySelector<HTMLInputElement>('#telefono')!;
+        const telefonoError = document.querySelector<HTMLElement>('#telefono-error')!;
 
         const maxUploadSize = 10 * 1024 * 1024;
         let currentStep = 1;
-        let selectedFiles = [];
+        let selectedFiles: File[] = [];
 
         // Validazione Real-Time Email
         const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
@@ -353,7 +353,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
         };
 
         // Formattazione Maschera e Validazione Real-Time Telefono
-        const formattaTelefono = (val) => {
+        const formattaTelefono = (val: string) => {
             let cifre = (val || '').replace(/\D/g, '');
             if (cifre.startsWith('39')) {
                 cifre = cifre.slice(2);
@@ -422,7 +422,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
         });
 
         // Gestione Step Wizard
-        const mostraPasso = (numero) => {
+        const mostraPasso = (numero: number) => {
             currentStep = numero;
             steps.forEach((step) => {
                 const attivo = Number(step.dataset.step) === numero;
@@ -430,32 +430,34 @@ import SiteLayout from '../layouts/SiteLayout.astro';
                 step.classList.toggle('is-active', attivo);
             });
             stepLabel.textContent = `Passo ${numero} di ${steps.length}`;
-            progressFill.style.width = `${numero / steps.length * 100}%`;
-            progress.setAttribute('aria-valuenow', numero);
+            progressFill.style.width = `${(numero / steps.length) * 100}%`;
+            progress.setAttribute('aria-valuenow', String(numero));
             backBtn.hidden = numero === 1;
             nextBtn.hidden = numero === steps.length;
             submitBtn.hidden = numero !== steps.length;
             formError.textContent = '';
             if (numero > 1) {
-                steps[numero - 1].querySelector('h2').focus();
+                steps[numero - 1].querySelector<HTMLElement>('h2')?.focus();
             }
         };
 
-        let autoAdvanceTimer = null;
+        let autoAdvanceTimer: number | null = null;
 
-        document.querySelectorAll('[data-choice]').forEach((button) => {
+        document.querySelectorAll<HTMLButtonElement>('[data-choice]').forEach((button) => {
             button.addEventListener('click', () => {
                 const { choice, value } = button.dataset;
-                document.querySelector(`#${choice}`).value = value;
+                if (!choice || !value) return;
+                const hiddenInput = document.querySelector<HTMLInputElement>(`#${choice}`);
+                if (hiddenInput) hiddenInput.value = value;
                 document.querySelectorAll(`[data-choice="${choice}"]`).forEach((option) => {
                     option.setAttribute('aria-pressed', String(option === button));
                 });
-                document.querySelector(`#choice-error-${currentStep}`).textContent = '';
+                const errEl = document.querySelector<HTMLElement>(`#choice-error-${currentStep}`);
+                if (errEl) errEl.textContent = '';
 
-                // Auto-avanzamento fluido sui passi a scelta singola (riduce i clic da 8 a 4)
                 if (currentStep < steps.length) {
                     const targetStep = currentStep + 1;
-                    if (autoAdvanceTimer) window.clearTimeout(autoAdvanceTimer);
+                    if (autoAdvanceTimer !== null) window.clearTimeout(autoAdvanceTimer);
                     autoAdvanceTimer = window.setTimeout(() => {
                         if (currentStep === targetStep - 1) {
                             mostraPasso(targetStep);
@@ -466,27 +468,28 @@ import SiteLayout from '../layouts/SiteLayout.astro';
         });
 
         nextBtn.addEventListener('click', () => {
-            if (autoAdvanceTimer) {
+            if (autoAdvanceTimer !== null) {
                 window.clearTimeout(autoAdvanceTimer);
                 autoAdvanceTimer = null;
             }
             const field = ['tipo_immobile', 'area_intervento', 'situazione', 'metratura'][currentStep - 1];
-            if (!document.querySelector(`#${field}`).value) {
-                document.querySelector(`#choice-error-${currentStep}`).textContent = 'Seleziona un’opzione per continuare.';
+            const hiddenInput = document.querySelector<HTMLInputElement>(`#${field}`);
+            if (!hiddenInput?.value) {
+                const errEl = document.querySelector<HTMLElement>(`#choice-error-${currentStep}`);
+                if (errEl) errEl.textContent = 'Seleziona un’opzione per continuare.';
                 return;
             }
             mostraPasso(currentStep + 1);
         });
 
         backBtn.addEventListener('click', () => {
-            if (autoAdvanceTimer) {
+            if (autoAdvanceTimer !== null) {
                 window.clearTimeout(autoAdvanceTimer);
                 autoAdvanceTimer = null;
             }
             mostraPasso(currentStep - 1);
         });
 
-        // Gestione Upload con Anteprima Miniature e Rimozione Singola
         const syncFileInput = () => {
             try {
                 const dt = new DataTransfer();
@@ -498,7 +501,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
         };
 
         const renderPreviews = () => {
-            previewGrid.innerHTML = '';
+            previewGrid.replaceChildren();
             const totale = selectedFiles.reduce((somma, file) => somma + file.size, 0);
 
             selectedFiles.forEach((file, index) => {
@@ -516,7 +519,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
                 const removeBtn = document.createElement('button');
                 removeBtn.type = 'button';
                 removeBtn.className = 'preview-remove-btn';
-                removeBtn.innerHTML = '&times;';
+                removeBtn.textContent = '×';
                 removeBtn.title = `Rimuovi ${file.name}`;
                 removeBtn.setAttribute('aria-label', `Rimuovi foto ${file.name}`);
                 removeBtn.addEventListener('click', (e) => {
@@ -564,8 +567,8 @@ import SiteLayout from '../layouts/SiteLayout.astro';
                 : 'Nessuna foto selezionata';
         };
 
-        const aggiungiFile = (nuoviFile) => {
-            const validi = [...nuoviFile].filter((file) => {
+        const aggiungiFile = (nuoviFile: FileList) => {
+            const validi = Array.from(nuoviFile).filter((file) => {
                 return ['image/jpeg', 'image/png', 'image/webp'].includes(file.type);
             });
             if (validi.length < nuoviFile.length) {
@@ -616,7 +619,14 @@ import SiteLayout from '../layouts/SiteLayout.astro';
             }
         });
 
-        // Invio Form con Validazioni Frontend
+        const restoreSubmitLabel = () => {
+            submitBtn.replaceChildren(
+                document.createTextNode('Richiedi sopralluogo gratuito '),
+                Object.assign(document.createElement('span'), { textContent: '→' })
+            );
+            submitBtn.querySelector('span')?.setAttribute('aria-hidden', 'true');
+        };
+
         form.addEventListener('submit', async (event) => {
             event.preventDefault();
             formError.textContent = '';
@@ -644,17 +654,18 @@ import SiteLayout from '../layouts/SiteLayout.astro';
                     body: formData,
                 });
                 if (!response.ok) {
-                    const result = await response.json().catch(() => ({}));
+                    const result = (await response.json().catch(() => ({}))) as { detail?: string };
                     throw new Error(result.detail || `Errore del server (HTTP ${response.status}).`);
                 }
                 form.hidden = true;
-                document.querySelector('#success-msg').hidden = false;
+                const successEl = document.querySelector<HTMLElement>('#success-msg');
+                if (successEl) successEl.hidden = false;
             } catch (error) {
                 console.error('Errore durante l’invio della richiesta:', error);
-                formError.textContent = error.message || 'Impossibile inviare la richiesta. Riprova tra poco.';
+                formError.textContent = error instanceof Error ? error.message : 'Impossibile inviare la richiesta. Riprova tra poco.';
             } finally {
                 submitBtn.disabled = false;
-                submitBtn.innerHTML = 'Richiedi sopralluogo gratuito <span aria-hidden="true">→</span>';
+                restoreSubmitLabel();
             }
         });
     </script>

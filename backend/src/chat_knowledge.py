@@ -193,17 +193,21 @@ _ARTICOLI = (
             "terrazze e coperture",
             "piscine e serbatoi",
             "terrazzo",
+            "balcone",
             "tetto",
+            "capannone",
+            "palestra",
+            "pavimento",
             "parcheggio",
             "piscina",
             "serbatoio",
             "vasca",
             "condotte",
-            "fondazioni",
         ),
         "answer": (
-            "Il manuale cita, tra gli impieghi, tetti piani, terrazze, parcheggi, "
-            "piscine, serbatoi, canali e rivestimenti industriali. La compatibilità "
+            "Il manuale cita, tra gli impieghi, tetti piani, terrazze, balconi, "
+            "capannoni industriali, pavimentazioni continue (palestre, garage, industrie), "
+            "parcheggi, piscine e serbatoi. La compatibilità "
             "non è automatica: per esempio, il contatto con acqua potabile richiede "
             "una specifica certificazione del prodotto. Supporto, esposizione e "
             "destinazione d'uso vanno verificati prima di scegliere il ciclo."

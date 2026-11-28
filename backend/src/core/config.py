@@ -8,6 +8,7 @@ MAX_UPLOAD_SIZE = 10 * 1024 * 1024  # 10 MB per immagini
 MAX_VIDEO_UPLOAD_SIZE = 30 * 1024 * 1024  # 30 MB per video cantiere
 MAX_UPLOAD_COUNT = 5
 PASSWORD_ITERATIONS = 100_000
+PASSWORD_MIN_LENGTH = 10
 TOKEN_SESSIONE_DURATA = 8 * 3600  # 8 ore
 TELEFONO_REGEX = re.compile(r"^\+?[0-9\s\-\.\(\)]{6,25}$")
 
@@ -23,7 +24,7 @@ STATI_PREVENTIVO = {
 CATEGORIE_LAVORO_VALIDE = (
     "Coperture industriali",
     "Terrazzi e lastrici",
-    "Fondazioni e cantine",
+    "Pavimentazioni continue",
     "Impermeabilizzazioni",
 )
 

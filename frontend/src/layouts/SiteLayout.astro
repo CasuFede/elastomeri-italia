@@ -28,20 +28,20 @@ const {
     noindex = false,
     ogImage = '/images/hero-capannone-poliurea-bianca.jpg',
     ogImageAlt = 'Poliurea System — Impermeabilizzazioni continue a Genova e in Liguria',
-    ogImageWidth = 1376,
-    ogImageHeight = 768,
+    ogImageWidth = 1200,
+    ogImageHeight = 630,
     breadcrumbs,
     extraStructuredData = [],
 } = Astro.props;
 
 const SITE_ORIGIN = 'https://poliureasystem.it';
-const rawPath = Astro.url.pathname;
+const rawPath = Astro.url.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
 const normalizedPath = rawPath.length > 1 ? rawPath.replace(/\/+$/, '') : '/';
 const canonicalUrl = `${SITE_ORIGIN}${normalizedPath === '/' ? '/' : normalizedPath}`;
 const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${SITE_ORIGIN}${ogImage}`;
 
 const links = [
-    { href: '/fondazioni', label: 'Servizi' },
+    { href: '/servizi', label: 'Servizi' },
     { href: '/metodo', label: 'Metodo' },
     { href: '/lavori', label: 'Lavori' },
     { href: '/imprese', label: 'Chi siamo' },
@@ -69,7 +69,7 @@ const graph: Record<string, unknown>[] = [
         email: 'info@poliureasystem.it',
         telephone: '+393441366523',
         description:
-            'Impermeabilizzazioni in poliurea pura a spruzzo senza demolizioni per terrazzi, tetti, coperture industriali, fondazioni e cantine a Genova e in Liguria.',
+            'Impermeabilizzazioni in poliurea pura a spruzzo senza demolizioni per terrazzi, balconi, tetti, capannoni industriali e pavimentazioni continue a Genova e in Liguria.',
         address: {
             '@type': 'PostalAddress',
             addressLocality: 'Genova',
@@ -102,9 +102,9 @@ const graph: Record<string, unknown>[] = [
         serviceType: [
             'Impermeabilizzazione in poliurea pura a spruzzo',
             'Impermeabilizzazione terrazzi e balconi senza demolizione',
-            'Impermeabilizzazione tetti e coperture industriali',
-            'Prodotto bituminoso armato con fibra di vetro Remat',
-            'Impermeabilizzazione fondazioni, platee e cantine',
+            'Impermeabilizzazione tetti e capannoni industriali',
+            'Prodotto bituminoso spruzzato con pompa airless e armato Remat',
+            'Pavimentazioni continue per palestre, box e industria',
         ],
         hasOfferCatalog: {
             '@type': 'OfferCatalog',
@@ -131,7 +131,7 @@ const graph: Record<string, unknown>[] = [
                     itemOffered: {
                         '@type': 'Service',
                         name: 'Prodotto Bituminoso Armato con Fibra di Vetro Remat',
-                        description: 'Sistema bituminoso liquido elastomero armato a tutta superficie con stesura di fibra di vetro Remat senza fiamma libera.',
+                        description: 'Sistema bituminoso liquido elastomero spruzzato con pompa airless e armato a tutta superficie con fibra di vetro Remat senza fiamma libera.',
                     },
                 },
             ],
@@ -166,7 +166,7 @@ const structuredData = {
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#161D2E" />
+        <meta name="theme-color" content="#FFFFFF" />
         {noindex && <meta name="robots" content="noindex, nofollow" />}
         <meta name="description" content={description} />
         {!noindex && <link rel="canonical" href={canonicalUrl} />}
@@ -184,6 +184,7 @@ const structuredData = {
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
         <meta name="twitter:image" content={ogImageUrl} />
+        <meta name="twitter:image:alt" content={ogImageAlt} />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4" />
         <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=4" />
         <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=4" />
@@ -254,12 +255,12 @@ const structuredData = {
                             <img src="/logo-poliurea-system.png" alt="Poliurea System - Impermeabilizzazioni" width="220" height="37" />
                         </picture>
                     </a>
-                    <p>Impermeabilizzazioni continue per terrazzi, tetti, coperture industriali e fondazioni.</p>
+                    <p>Impermeabilizzazioni continue per terrazzi, balconi, tetti, capannoni industriali e pavimentazioni.</p>
                     <p class="footer-location">Genova · Liguria e regioni limitrofe</p>
                 </div>
                 <div class="footer-column">
                     <h2>Esplora</h2>
-                    <a href="/fondazioni">Servizi</a>
+                    <a href="/servizi">Servizi</a>
                     <a href="/metodo">Il metodo</a>
                     <a href="/lavori">Lavori</a>
                     <a href="/imprese">Chi siamo &amp; Condomìni</a>
@@ -286,13 +287,13 @@ const structuredData = {
                 </div>
             </div>
         </footer>
-        <script is:inline>
+        <script>
             const FOCUSABLE_SELECTOR =
                 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-            const trapTabWithin = (evento, container) => {
+            const trapTabWithin = (evento: KeyboardEvent, container: HTMLElement | null) => {
                 if (evento.key !== 'Tab' || !container) return;
-                const focusables = Array.from(container.querySelectorAll(FOCUSABLE_SELECTOR)).filter(
+                const focusables = Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
                     (el) => el.offsetParent !== null
                 );
                 if (!focusables.length) return;
@@ -309,53 +310,54 @@ const structuredData = {
 
             const menuToggle = document.getElementById('mobile-menu-toggle');
             const mobileMenu = document.getElementById('mobile-menu');
-            const chiudiMenu = () => {
-                mobileMenu.inert = true;
-                mobileMenu.setAttribute('aria-hidden', 'true');
-                menuToggle.setAttribute('aria-expanded', 'false');
-                menuToggle.setAttribute('aria-label', 'Apri il menu');
-                document.body.classList.remove('menu-open');
-                menuToggle.focus();
-            };
+            if (menuToggle && mobileMenu) {
+                const chiudiMenu = () => {
+                    mobileMenu.inert = true;
+                    mobileMenu.setAttribute('aria-hidden', 'true');
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                    menuToggle.setAttribute('aria-label', 'Apri il menu');
+                    document.body.classList.remove('menu-open');
+                    menuToggle.focus();
+                };
 
-            menuToggle.addEventListener('click', () => {
-                const aperto = menuToggle.getAttribute('aria-expanded') !== 'true';
-                mobileMenu.inert = !aperto;
-                mobileMenu.setAttribute('aria-hidden', String(!aperto));
-                menuToggle.setAttribute('aria-expanded', String(aperto));
-                menuToggle.setAttribute('aria-label', aperto ? 'Chiudi il menu' : 'Apri il menu');
-                document.body.classList.toggle('menu-open', aperto);
-                if (aperto) {
-                    const firstLink = mobileMenu.querySelector('a');
-                    if (firstLink) firstLink.focus();
-                }
-            });
-            mobileMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click', chiudiMenu));
-            document.addEventListener('keydown', (evento) => {
-                if (menuToggle.getAttribute('aria-expanded') === 'true') {
-                    if (evento.key === 'Escape') chiudiMenu();
-                    else trapTabWithin(evento, mobileMenu);
-                }
-            });
+                menuToggle.addEventListener('click', () => {
+                    const aperto = menuToggle.getAttribute('aria-expanded') !== 'true';
+                    mobileMenu.inert = !aperto;
+                    mobileMenu.setAttribute('aria-hidden', String(!aperto));
+                    menuToggle.setAttribute('aria-expanded', String(aperto));
+                    menuToggle.setAttribute('aria-label', aperto ? 'Chiudi il menu' : 'Apri il menu');
+                    document.body.classList.toggle('menu-open', aperto);
+                    if (aperto) {
+                        const firstLink = mobileMenu.querySelector<HTMLElement>('a');
+                        firstLink?.focus();
+                    }
+                });
+                mobileMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click', chiudiMenu));
+                document.addEventListener('keydown', (evento) => {
+                    if (menuToggle.getAttribute('aria-expanded') === 'true') {
+                        if (evento.key === 'Escape') chiudiMenu();
+                        else trapTabWithin(evento, mobileMenu);
+                    }
+                });
+            }
 
             // Lightbox globale per ingrandire gli schemi tecnici al clic
             const schemaLightbox = document.getElementById('schema-lightbox');
             const schemaLightboxImg = document.getElementById('schema-lightbox-img');
             const schemaLightboxTitle = document.getElementById('schema-lightbox-title');
             const schemaLightboxClose = document.getElementById('schema-lightbox-close');
-            let lastSchemaTrigger = null;
+            let lastSchemaTrigger: HTMLElement | null = null;
             if (schemaLightbox && schemaLightboxImg && schemaLightboxTitle && schemaLightboxClose) {
                 const closeLightbox = () => {
                     schemaLightbox.hidden = true;
                     schemaLightboxImg.removeAttribute('src');
                     schemaLightboxImg.setAttribute('alt', '');
                     document.body.style.overflow = '';
-                    if (lastSchemaTrigger && typeof lastSchemaTrigger.focus === 'function') {
-                        lastSchemaTrigger.focus();
-                    }
+                    lastSchemaTrigger?.focus();
                 };
                 document.addEventListener('click', (ev) => {
-                    const trigger = ev.target && ev.target.closest ? ev.target.closest('[data-schema-zoom]') : null;
+                    const target = ev.target instanceof Element ? ev.target : null;
+                    const trigger = target?.closest<HTMLElement>('[data-schema-zoom]') ?? null;
                     if (!trigger) return;
                     ev.preventDefault();
                     const src = trigger.getAttribute('data-schema-src') || '';

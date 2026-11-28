@@ -6,29 +6,33 @@ import PageIntro from '../components/PageIntro.astro';
 
 <SiteLayout
     title="Servizi Impermeabilizzazioni Genova e Liguria | Poliurea System"
-    description="Impermeabilizzazioni continue senza demolizioni a Genova e in Liguria per terrazzi, balconi, tetti, coperture industriali, fondazioni e cantine: poliurea a caldo, cicli manuali e bituminoso Remat."
-    activePath="/fondazioni"
-    breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Servizi', path: '/fondazioni' }]}
+    description="Impermeabilizzazioni continue senza demolizioni a Genova e in Liguria per terrazzi, balconi, tetti, capannoni industriali e pavimentazioni continue per palestre e box: poliurea a caldo, cicli manuali e bituminoso Remat."
+    ogImage="/images/metodi/spruzzo-caldo.webp"
+    ogImageWidth={1280}
+    ogImageHeight={800}
+    ogImageAlt="Servizi di impermeabilizzazione continua per terrazzi, tetti, capannoni e pavimentazioni Poliurea System"
+    activePath="/servizi"
+    breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Servizi', path: '/servizi' }]}
 >
     <PageIntro
         eyebrow="SERVIZI E AREE DI INTERVENTO"
         title="Ad ogni infiltrazione,"
         highlight="il suo ciclo definitivo."
-        text="Basta interventi tampone che cedono al primo inverno. Dalle superfici piastrellate a vista fino alle strutture controterra, applichiamo una corazza elastomerica monolitica continua, elastica al 400% e garantita."
+        text="Basta interventi tampone che cedono al primo inverno. Dai terrazzi e balconi piastrellati ai grandi capannoni industriali e alle pavimentazioni per palestre, applichiamo una corazza elastomerica monolitica continua, elastica al 400% e duratura."
     />
 
     <section class="service-detail-list wrap mt-10 pb-24 space-y-10">
-        <!-- 01: Terrazzi e Balconi (Primary Lead Driver) -->
+        <!-- 01: Terrazzi e Balconi -->
         <article class="service-detail-card rounded-[28px] border border-[#D2D2D7] bg-[#F5F5F7] p-6 sm:p-10 transition-colors duration-200 hover:border-[#0071E3] grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center" id="terrazzi">
             <div class="detail-content">
                 <div class="flex items-center gap-3 mb-4">
                     <span class="font-mono text-sm font-extrabold text-white bg-[#0071E3] px-3 py-1 rounded-full">01</span>
-                    <span class="font-mono text-xs font-bold uppercase tracking-wider text-[#0064CC]">SUPERFICI ESTERNE & TERRAZZI</span>
+                    <span class="font-mono text-xs font-bold uppercase tracking-wider text-[#0064CC]">SUPERFICI ESTERNE &amp; TERRAZZI</span>
                 </div>
                 <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1D1D1F] tracking-tight mb-4">Terrazzi, lastrici solari e balconi</h2>
-                <p class="text-sm sm:text-base leading-relaxed text-[#6E6E73] mb-6">Le infiltrazioni su terrazzi e balconi danneggiano rapidamente solette, ferri d'armatura e soffitti degli appartamenti sottostanti. Con la poliurea pura a caldo interveniamo direttamente sopra il pavimento esistente senza demolizioni: una membrana monolitica continua, elastica e calpestabile già dopo 60 minuti che sigilla soglie, giunti e scarichi pluviali senza lasciare punti deboli.</p>
+                <p class="text-sm sm:text-base leading-relaxed text-[#6E6E73] mb-6">Le infiltrazioni su terrazzi e balconi danneggiano rapidamente solette, ferri d'armatura e soffitti degli appartamenti sottostanti. Con la poliurea pura a caldo o il ciclo manuale interveniamo direttamente sopra il pavimento esistente senza demolizioni: una membrana monolitica continua, elastica e calpestabile già dopo 60 minuti che sigilla soglie, giunti e scarichi pluviali.</p>
                 <ul class="check-list space-y-2.5">
-                    <li class="flex items-center gap-3 text-sm font-medium text-[#1D1D1F]"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-[#0071E3] text-white text-xs font-bold shrink-0">✓</span> Applicazione a spruzzo senza demolire o rimuovere piastrelle</li>
+                    <li class="flex items-center gap-3 text-sm font-medium text-[#1D1D1F]"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-[#0071E3] text-white text-xs font-bold shrink-0">✓</span> Applicazione continua senza demolire o rimuovere piastrelle</li>
                     <li class="flex items-center gap-3 text-sm font-medium text-[#1D1D1F]"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-[#0071E3] text-white text-xs font-bold shrink-0">✓</span> Sigillatura continua di scarichi, soglie portafinestra e raccordi verticali</li>
                     <li class="flex items-center gap-3 text-sm font-medium text-[#1D1D1F]"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-[#0071E3] text-white text-xs font-bold shrink-0">✓</span> Finitura antiscivolo resistente ai raggi UV e a ristagni prolungati d'acqua</li>
                 </ul>
@@ -49,7 +53,7 @@ import PageIntro from '../components/PageIntro.astro';
                         class="aspect-[16/10] w-full rounded-xl object-contain bg-white border border-[#E5E7EB]"
                         width="800"
                         height="500"
-                        loading="lazy"
+                        loading="eager"
                     />
                     <span class="mt-2.5 flex items-center justify-between gap-2 rounded-xl bg-[#F5F5F7] px-3.5 py-2 text-xs font-semibold text-[#1D1D1F] transition-colors group-hover:bg-[#0071E3] group-hover:text-white">
                         <span>Ingrandisci lo schema tecnico</span>
@@ -59,21 +63,21 @@ import PageIntro from '../components/PageIntro.astro';
             </div>
         </article>
 
-        <!-- 02: Coperture e Tetti -->
+        <!-- 02: Coperture Piane e Tetti Condominiali -->
         <article class="service-detail-card rounded-[28px] border border-[#D2D2D7] bg-[#F5F5F7] p-6 sm:p-10 transition-colors duration-200 hover:border-[#0071E3] grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center" id="coperture">
             <div class="detail-media relative overflow-hidden rounded-2xl border border-[#D2D2D7] bg-white p-2.5 transition-colors duration-200 hover:border-[#0071E3] order-2 lg:order-1">
                 <button
                     type="button"
                     data-schema-zoom
                     data-schema-src="/images/coperture-impermeabilizzazione.svg?v=2"
-                    data-schema-title="Schema Tecnico — Coperture piane, shed e tetti industriali"
-                    data-schema-alt="Impermeabilizzazione tetti industriali, coperture piane e sottotetti con poliurea a caldo"
+                    data-schema-title="Schema Tecnico — Tetti, lastrici condominiali e coperture piane"
+                    data-schema-alt="Impermeabilizzazione tetti, coperture piane e sottotetti con poliurea a caldo"
                     class="group block w-full cursor-zoom-in text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] rounded-xl"
-                    aria-label="Ingrandisci lo schema tecnico per tetti e coperture industriali"
+                    aria-label="Ingrandisci lo schema tecnico per tetti e coperture piane"
                 >
                     <img
                         src="/images/coperture-impermeabilizzazione.svg?v=2"
-                        alt="Impermeabilizzazione tetti industriali, coperture piane e sottotetti con poliurea a caldo"
+                        alt="Impermeabilizzazione tetti, coperture piane e sottotetti con poliurea a caldo"
                         class="aspect-[16/10] w-full rounded-xl object-contain bg-white border border-[#E5E7EB]"
                         width="800"
                         height="500"
@@ -88,46 +92,46 @@ import PageIntro from '../components/PageIntro.astro';
             <div class="detail-content order-1 lg:order-2">
                 <div class="flex items-center gap-3 mb-4">
                     <span class="font-mono text-sm font-extrabold text-white bg-[#0071E3] px-3 py-1 rounded-full">02</span>
-                    <span class="font-mono text-xs font-bold uppercase tracking-wider text-[#0064CC]">TETTI E COPERTURE INDUSTRIALI</span>
+                    <span class="font-mono text-xs font-bold uppercase tracking-wider text-[#0064CC]">TETTI E COPERTURE PIANE</span>
                 </div>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1D1D1F] tracking-tight mb-4">Coperture piane, shed e tetti industriali</h2>
-                <p class="text-sm sm:text-base leading-relaxed text-[#6E6E73] mb-6">La pioggia battente, la grandine e gli sbalzi termici mettono in crisi le vecchie guaine bituminose, provocando distacchi sui sormonti e infiltrazioni invisibili. La poliurea a caldo elimina ogni rischio creando un manto monolitico senza giunzioni, conformandosi perfettamente a lucernari, pannelli fotovoltaici, camini e canali di gronda con certificazione europea ETAG 005 - W3 (durata attesa 25 anni).</p>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1D1D1F] tracking-tight mb-4">Tetti, coperture piane e recupero guaine</h2>
+                <p class="text-sm sm:text-base leading-relaxed text-[#6E6E73] mb-6">Pioggia battente, grandine e sbalzi termici mettono in crisi le vecchie guaine bituminose, provocando distacchi sui sormonti e infiltrazioni invisibili. Con la poliurea a caldo o il sistema bituminoso armato con fibra di vetro Remat spruzzato con pompa airless eliminiamo ogni giunzione, conformandoci a camini, lucernari, staffaggi fotovoltaici e canali di gronda.</p>
                 <ul class="check-list space-y-2.5">
                     <li class="flex items-center gap-3 text-sm font-medium text-[#1D1D1F]"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-[#0071E3] text-white text-xs font-bold shrink-0">✓</span> Manto continuo privo di giunti e totale assenza di fiamme libere in cantiere</li>
-                    <li class="flex items-center gap-3 text-sm font-medium text-[#1D1D1F]"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-[#0071E3] text-white text-xs font-bold shrink-0">✓</span> Sigillatura millimetrica di camini, lucernari, staffaggi fotovoltaici e grondaie</li>
+                    <li class="flex items-center gap-3 text-sm font-medium text-[#1D1D1F]"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-[#0071E3] text-white text-xs font-bold shrink-0">✓</span> Sigillatura millimetrica di camini, lucernari, pannelli fotovoltaici e grondaie</li>
                     <li class="flex items-center gap-3 text-sm font-medium text-[#1D1D1F]"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-[#0071E3] text-white text-xs font-bold shrink-0">✓</span> Massima resistenza ad agenti atmosferici estremi, grandine e cicli gelo-disgelo</li>
                 </ul>
             </div>
         </article>
 
-        <!-- 03: Fondazioni e Platee -->
-        <article class="service-detail-card rounded-[28px] border border-[#D2D2D7] bg-[#F5F5F7] p-6 sm:p-10 transition-colors duration-200 hover:border-[#0071E3] grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center" id="fondazioni">
+        <!-- 03: Capannoni Industriali -->
+        <article class="service-detail-card rounded-[28px] border border-[#D2D2D7] bg-[#F5F5F7] p-6 sm:p-10 transition-colors duration-200 hover:border-[#0071E3] grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center" id="capannoni">
             <div class="detail-content">
                 <div class="flex items-center gap-3 mb-4">
                     <span class="font-mono text-sm font-extrabold text-white bg-[#0071E3] px-3 py-1 rounded-full">03</span>
-                    <span class="font-mono text-xs font-bold uppercase tracking-wider text-[#0064CC]">STRUTTURE INTERRATE</span>
+                    <span class="font-mono text-xs font-bold uppercase tracking-wider text-[#0064CC]">INDUSTRIA &amp; GRANDI SUPERFICI</span>
                 </div>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1D1D1F] tracking-tight mb-4">Fondazioni, platee e muri controterra</h2>
-                <p class="text-sm sm:text-base leading-relaxed text-[#6E6E73] mb-6">Pareti controterra, platee in calcestruzzo e giunti di ripresa di getto sono costantemente esposti alla spinta idrostatica dell'acqua e all'umidità del terreno. La poliurea pura a caldo crea una barriera monolitica continua senza giunzioni né saldature, garantendo adesione chimica al calcestruzzo ed elasticità superiore al 400% per sopportare assestamenti e microfessurazioni nel tempo.</p>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1D1D1F] tracking-tight mb-4">Capannoni industriali e coperture metalliche</h2>
+                <p class="text-sm sm:text-base leading-relaxed text-[#6E6E73] mb-6">Lamiere grecate, bullonature ossidate, canali di gronda e lucernari zenitali causano gocciolamenti continui sopra impianti e merci. Interveniamo in sovracopertura senza smaltimenti e senza fermare la produzione, spruzzando fino a 1.000 m² al giorno con impianto bimixer o ciclo bituminoso armato Remat con pompa airless.</p>
                 <ul class="check-list space-y-2.5">
-                    <li class="flex items-center gap-3 text-sm font-medium text-[#1D1D1F]"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-[#0071E3] text-white text-xs font-bold shrink-0">✓</span> Protezione totale di pareti controterra, platee e vani ascensore</li>
-                    <li class="flex items-center gap-3 text-sm font-medium text-[#1D1D1F]"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-[#0071E3] text-white text-xs font-bold shrink-0">✓</span> Resistenza permanente alla spinta idrostatica costante della falda</li>
-                    <li class="flex items-center gap-3 text-sm font-medium text-[#1D1D1F]"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-[#0071E3] text-white text-xs font-bold shrink-0">✓</span> Aderenza strutturale al supporto senza rischi di infiltrazioni sottoscorrimento</li>
+                    <li class="flex items-center gap-3 text-sm font-medium text-[#1D1D1F]"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-[#0071E3] text-white text-xs font-bold shrink-0">✓</span> Incapsulamento continuo di viti, sormonti metallici, converse e lucernari</li>
+                    <li class="flex items-center gap-3 text-sm font-medium text-[#1D1D1F]"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-[#0071E3] text-white text-xs font-bold shrink-0">✓</span> Alta produttività fino a 1.000 m²/giorno senza interrompere le linee produttive</li>
+                    <li class="flex items-center gap-3 text-sm font-medium text-[#1D1D1F]"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-[#0071E3] text-white text-xs font-bold shrink-0">✓</span> Zero fiamma libera e riduzione del calore interno con finiture riflettenti UV</li>
                 </ul>
             </div>
             <div class="detail-media relative overflow-hidden rounded-2xl border border-[#D2D2D7] bg-white p-2.5 transition-colors duration-200 hover:border-[#0071E3]">
                 <button
                     type="button"
                     data-schema-zoom
-                    data-schema-src="/images/fondazioni-impermeabilizzazione.svg?v=2"
-                    data-schema-title="Schema Tecnico — Fondazioni, platee e muri controterra"
-                    data-schema-alt="Schema tecnico impermeabilizzazione continua per fondazioni e platee in poliurea"
+                    data-schema-src="/images/capannoni-impermeabilizzazione.svg?v=1"
+                    data-schema-title="Schema Tecnico — Capannoni industriali e coperture metalliche"
+                    data-schema-alt="Schema tecnico impermeabilizzazione continua per capannoni industriali, lamiere grecate e lucernari"
                     class="group block w-full cursor-zoom-in text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] rounded-xl"
-                    aria-label="Ingrandisci lo schema tecnico per fondazioni e platee"
+                    aria-label="Ingrandisci lo schema tecnico per capannoni industriali"
                 >
                     <img
-                        src="/images/fondazioni-impermeabilizzazione.svg?v=2"
-                        alt="Schema tecnico impermeabilizzazione continua per fondazioni e platee in poliurea"
+                        src="/images/capannoni-impermeabilizzazione.svg?v=1"
+                        alt="Schema tecnico impermeabilizzazione continua per capannoni industriali, lamiere grecate e lucernari"
                         class="aspect-[16/10] w-full rounded-xl object-contain bg-white border border-[#E5E7EB]"
                         width="800"
                         height="500"
@@ -141,21 +145,21 @@ import PageIntro from '../components/PageIntro.astro';
             </div>
         </article>
 
-        <!-- 04: Cantine e Corselli Box -->
-        <article class="service-detail-card rounded-[28px] border border-[#D2D2D7] bg-[#F5F5F7] p-6 sm:p-10 transition-colors duration-200 hover:border-[#0071E3] grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center" id="cantine">
+        <!-- 04: Pavimentazioni Continue (Palestre, Box e Industria) -->
+        <article class="service-detail-card rounded-[28px] border border-[#D2D2D7] bg-[#F5F5F7] p-6 sm:p-10 transition-colors duration-200 hover:border-[#0071E3] grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center" id="pavimentazioni">
             <div class="detail-media relative overflow-hidden rounded-2xl border border-[#D2D2D7] bg-white p-2.5 transition-colors duration-200 hover:border-[#0071E3] order-2 lg:order-1">
                 <button
                     type="button"
                     data-schema-zoom
-                    data-schema-src="/images/cantine-impermeabilizzazione.svg?v=2"
-                    data-schema-title="Schema Tecnico — Cantine, corselli box e locali interrati"
-                    data-schema-alt="Risanamento impermeabile cantine e locali interrati contro umidità di risalita"
+                    data-schema-src="/images/pavimenti-palestre-impermeabilizzazione.svg?v=1"
+                    data-schema-title="Schema Tecnico — Pavimentazioni continue per palestre, box e industria"
+                    data-schema-alt="Schema tecnico pavimentazione continua impermeabile anti-urto per palestre, garage e ambienti industriali"
                     class="group block w-full cursor-zoom-in text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] rounded-xl"
-                    aria-label="Ingrandisci lo schema tecnico per cantine e locali interrati"
+                    aria-label="Ingrandisci lo schema tecnico per pavimentazioni continue di palestre, box e industria"
                 >
                     <img
-                        src="/images/cantine-impermeabilizzazione.svg?v=2"
-                        alt="Risanamento impermeabile cantine e locali interrati contro umidità di risalita"
+                        src="/images/pavimenti-palestre-impermeabilizzazione.svg?v=1"
+                        alt="Schema tecnico pavimentazione continua impermeabile anti-urto per palestre, garage e ambienti industriali"
                         class="aspect-[16/10] w-full rounded-xl object-contain bg-white border border-[#E5E7EB]"
                         width="800"
                         height="500"
@@ -170,14 +174,14 @@ import PageIntro from '../components/PageIntro.astro';
             <div class="detail-content order-1 lg:order-2">
                 <div class="flex items-center gap-3 mb-4">
                     <span class="font-mono text-sm font-extrabold text-white bg-[#0071E3] px-3 py-1 rounded-full">04</span>
-                    <span class="font-mono text-xs font-bold uppercase tracking-wider text-[#0064CC]">LOCALI SOTTERRANEI & BOX</span>
+                    <span class="font-mono text-xs font-bold uppercase tracking-wider text-[#0064CC]">PALESTRE, BOX &amp; PAVIMENTI TECNICI</span>
                 </div>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1D1D1F] tracking-tight mb-4">Cantine, corselli box e locali interrati</h2>
-                <p class="text-sm sm:text-base leading-relaxed text-[#6E6E73] mb-6">Muri umidi, efflorescenze saline, intonaci che si staccano e odore di muffa indicano infiltrazioni per capillarità o presenza di acqua in controspinta. Il nostro ciclo specialistico risana le murature e sigilla pavimentazioni e giunti perimetrali, restituendo locali perfettamente asciutti, salubri e fruibili per garage, magazzini o archivi.</p>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1D1D1F] tracking-tight mb-4">Pavimentazioni continue: palestre, box e industrie</h2>
+                <p class="text-sm sm:text-base leading-relaxed text-[#6E6E73] mb-6">Urti di pesi e macchinari, lavaggi frequenti, oli e infiltrazioni nei giunti rovinano rapidamente pavimenti tradizionali e piastrelle. Realizziamo pavimentazioni elastomeriche continue con sguscia perimetrale senza fughe: impermeabili, antiscivolo, fonoassorbenti e resistenti a carichi pesanti e abrasioni.</p>
                 <ul class="check-list space-y-2.5">
-                    <li class="flex items-center gap-3 text-sm font-medium text-[#1D1D1F]"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-[#0071E3] text-white text-xs font-bold shrink-0">✓</span> Stop definitivo a umidità di risalita capillare, muffe e distacchi di intonaco</li>
-                    <li class="flex items-center gap-3 text-sm font-medium text-[#1D1D1F]"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-[#0071E3] text-white text-xs font-bold shrink-0">✓</span> Barriera impermeabile contro la pressione d'acqua negativa (in controspinta)</li>
-                    <li class="flex items-center gap-3 text-sm font-medium text-[#1D1D1F]"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-[#0071E3] text-white text-xs font-bold shrink-0">✓</span> Ambienti risanati, salubri e calpestabili già nella stessa giornata</li>
+                    <li class="flex items-center gap-3 text-sm font-medium text-[#1D1D1F]"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-[#0071E3] text-white text-xs font-bold shrink-0">✓</span> Superficie monolitica anti-urto e antiscivolo per palestre, aree fitness e officine</li>
+                    <li class="flex items-center gap-3 text-sm font-medium text-[#1D1D1F]"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-[#0071E3] text-white text-xs font-bold shrink-0">✓</span> Zero fughe con sguscia igienica lavabile, impermeabile a sudore, acqua e detergenti</li>
+                    <li class="flex items-center gap-3 text-sm font-medium text-[#1D1D1F]"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-[#0071E3] text-white text-xs font-bold shrink-0">✓</span> Elevata resistenza a carrabilità, abrasione e rapida messa in esercizio in giornata</li>
                 </ul>
             </div>
         </article>

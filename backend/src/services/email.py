@@ -1,9 +1,9 @@
 """Servizio per l'invio delle email di notifica, conferma preventivo e credenziali."""
-import json
 import logging
 from typing import Any
 
 from core.config import get_secret, is_worker_runtime, maschera_email
+from core.http_client import post_json
 from schemas.preventivi import PreventivoRequest
 from services.email_templates import (
     build_chiarimenti_preventivo_email,
@@ -20,48 +20,8 @@ async def esegui_http_post(
     headers: dict[str, str],
     payload: dict[str, Any],
 ) -> bool:
-    """Esegue una chiamata POST HTTP compatibile sia con Pyodide (Wasm) sia con standard Python."""
-    try:
-        try:
-            from pyodide.http import pyfetch
-
-            response = await pyfetch(
-                url,
-                method="POST",
-                headers=headers,
-                body=json.dumps(payload),
-            )
-            return response.ok
-        except ImportError:
-            try:
-                import urllib.request
-
-                req = urllib.request.Request(
-                    url,
-                    data=json.dumps(payload).encode("utf-8"),
-                    headers=headers,
-                    method="POST",
-                )
-                with urllib.request.urlopen(req, timeout=10) as resp:
-                    return 200 <= resp.status < 300
-            except Exception:
-                from js import Object, fetch
-                from pyodide.ffi import to_js
-
-                headers_js = to_js(headers, dict_converter=Object.fromEntries)
-                options = to_js(
-                    {
-                        "method": "POST",
-                        "headers": headers_js,
-                        "body": json.dumps(payload),
-                    },
-                    dict_converter=Object.fromEntries,
-                )
-                res = await fetch(url, options)
-                return res.ok
-    except Exception as exc:
-        logger.warning("Errore invio HTTP POST a %s: %s", url, type(exc).__name__)
-        return False
+    """Wrapper retrocompatibile verso core.http_client.post_json."""
+    return await post_json(url=url, payload=payload, headers=headers, label="Brevo")
 
 
 async def _invia_via_brevo(

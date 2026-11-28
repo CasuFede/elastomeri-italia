@@ -62,24 +62,36 @@
     </button>
 </aside>
 
-<script is:inline>
+<script>
 (() => {
+    interface ChatOption {
+        label: string;
+        question?: string;
+        href?: string;
+        followups?: ChatOption[];
+    }
+    interface ChatMessage {
+        role: 'user' | 'assistant';
+        content: string;
+    }
+
     const chatWidget = document.getElementById('chat-widget');
     const chatPanel = document.getElementById('chat-panel');
-    const chatLauncher = document.getElementById('chat-launcher');
-    const chatClose = document.getElementById('chat-close');
+    const chatLauncher = document.getElementById('chat-launcher') as HTMLButtonElement | null;
+    const chatClose = document.getElementById('chat-close') as HTMLButtonElement | null;
     const chatMessages = document.getElementById('chat-messages');
     const chatSuggestions = document.getElementById('chat-suggestions');
     const chatChoicePrompt = document.getElementById('chat-choice-prompt');
-    const chatNew = document.getElementById('chat-new');
+    const chatNew = document.getElementById('chat-new') as HTMLButtonElement | null;
 
     if (!chatWidget || !chatPanel || !chatLauncher || !chatClose || !chatMessages || !chatSuggestions || !chatChoicePrompt || !chatNew) {
         return;
     }
 
-    const cronologiaChat = [];
+    const FOCUSABLE_CHAT = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    const cronologiaChat: ChatMessage[] = [];
     let richiestaInCorso = false;
-    const argomentiChat = [
+    const argomentiChat: ChatOption[] = [
         {
             label: 'Cos’è la poliurea?',
             question: 'Cos’è la poliurea e da quali componenti è composta?',
@@ -153,7 +165,7 @@
         },
     ];
 
-    const mostraChat = (aperta) => {
+    const mostraChat = (aperta: boolean) => {
         const focusDentroChat = chatPanel.contains(document.activeElement);
         chatPanel.inert = !aperta;
         chatPanel.setAttribute('aria-hidden', String(!aperta));
@@ -164,17 +176,17 @@
         chatWidget.classList.toggle('is-open', aperta);
         const label = chatLauncher.querySelector('.chat-launcher-label');
         if (label) label.textContent = aperta ? 'Chiudi la chat' : 'Chiedi al Castoro';
-        if (aperta) chatSuggestions.querySelector('button')?.focus();
+        if (aperta) chatSuggestions.querySelector<HTMLButtonElement>('button')?.focus();
         else if (focusDentroChat) chatLauncher.focus();
     };
 
-    const aggiungiMessaggio = (testo, ruolo, classe = '') => {
+    const aggiungiMessaggio = (testo: string, ruolo: string, classe = '') => {
         const messaggio = document.createElement('div');
         const textClass = ruolo === 'user' ? 'text-white' : 'text-[#1D1D1F]';
         messaggio.className = `chat-message chat-message-${ruolo} ${textClass} font-medium${classe ? ` ${classe}` : ''}`;
         if (ruolo.includes('assistant')) {
             const autore = document.createElement('span');
-            autore.className = 'chat-message-author text-[#0071E3] font-bold';
+            autore.className = 'chat-message-author text-[#0064CC] font-bold';
             autore.textContent = 'Il Castoro';
             messaggio.append(autore);
         }
@@ -187,7 +199,7 @@
         return messaggio;
     };
 
-    const mostraOpzioni = (opzioni = argomentiChat, titolo = 'Scegli un argomento') => {
+    const mostraOpzioni = (opzioni: ChatOption[] = argomentiChat, titolo = 'Scegli un argomento') => {
         chatChoicePrompt.textContent = titolo;
         chatSuggestions.replaceChildren();
         for (const opzione of opzioni) {
@@ -197,7 +209,7 @@
             pulsante.textContent = opzione.label;
             if (opzione.href) {
                 pulsante.dataset.chatHref = opzione.href;
-            } else {
+            } else if (opzione.question) {
                 pulsante.dataset.chatQuestion = opzione.question;
             }
             chatSuggestions.append(pulsante);
@@ -212,25 +224,25 @@
         }
     };
 
-    const inviaMessaggio = async (domanda, etichetta, argomento) => {
+    const inviaMessaggio = async (domanda: string, etichetta: string, argomento?: ChatOption) => {
         if (!domanda || richiestaInCorso) return;
 
         const opzioni = argomento?.followups || [];
         mostraOpzioni([], 'Sto preparando la risposta…');
-        chatSuggestions.querySelectorAll('button').forEach((pulsante) => { pulsante.disabled = true; });
+        chatSuggestions.querySelectorAll<HTMLButtonElement>('button').forEach((pulsante) => { pulsante.disabled = true; });
         aggiungiMessaggio(etichetta, 'user');
         const messaggioAttesa = aggiungiMessaggio('Sto preparando una risposta…', 'assistant chat-message-pending');
         richiestaInCorso = true;
         chatNew.disabled = true;
 
-        const messaggi = [...cronologiaChat, { role: 'user', content: domanda }].slice(-12);
+        const messaggi: ChatMessage[] = [...cronologiaChat, { role: 'user' as const, content: domanda }].slice(-12);
         try {
             const risposta = await fetch('/api/chat', {
                 method: 'POST',
                 headers: { 'content-type': 'application/json' },
                 body: JSON.stringify({ messages: messaggi }),
             });
-            const risultato = await risposta.json().catch(() => ({}));
+            const risultato = (await risposta.json().catch(() => ({}))) as { detail?: string; answer?: string };
             if (!risposta.ok) {
                 throw new Error(risultato.detail || 'Non riesco a rispondere in questo momento. Riprova tra poco.');
             }
@@ -269,7 +281,7 @@
         chatMessages.querySelectorAll('.chat-message:not(#chat-welcome)').forEach((messaggio) => messaggio.remove());
         mostraOpzioni();
         chatMessages.scrollTop = 0;
-        chatSuggestions.querySelector('button')?.focus();
+        chatSuggestions.querySelector<HTMLButtonElement>('button')?.focus();
     });
 
     chatLauncher.addEventListener('click', () => {
@@ -280,12 +292,13 @@
     chatClose.addEventListener('click', () => mostraChat(false));
 
     chatSuggestions.addEventListener('click', (evento) => {
-        const pulsante = evento.target.closest('button');
+        const target = evento.target instanceof Element ? evento.target : null;
+        const pulsante = target?.closest('button');
         if (!(pulsante instanceof HTMLButtonElement) || pulsante.disabled || richiestaInCorso) return;
 
         pulsante.disabled = true;
         pulsante.classList.add('opacity-40', 'cursor-not-allowed', 'pointer-events-none');
-        chatSuggestions.querySelectorAll('button').forEach((b) => {
+        chatSuggestions.querySelectorAll<HTMLButtonElement>('button').forEach((b) => {
             b.disabled = true;
             b.style.pointerEvents = 'none';
             b.style.opacity = '0.4';
@@ -297,7 +310,7 @@
         }
         if (pulsante.dataset.chatAction === 'topics') {
             mostraOpzioni();
-            chatSuggestions.querySelector('button')?.focus();
+            chatSuggestions.querySelector<HTMLButtonElement>('button')?.focus();
             return;
         }
         const domanda = pulsante.dataset.chatQuestion;
@@ -310,7 +323,32 @@
     mostraOpzioni();
 
     document.addEventListener('keydown', (evento) => {
-        if (evento.key === 'Escape' && chatLauncher.getAttribute('aria-expanded') === 'true') {
+        if (chatLauncher.getAttribute('aria-expanded') !== 'true') return;
+        if (evento.key === 'Escape') {
+            mostraChat(false);
+            return;
+        }
+        if (evento.key === 'Tab') {
+            const focusables = Array.from(chatPanel.querySelectorAll<HTMLElement>(FOCUSABLE_CHAT)).filter(
+                (el) => el.offsetParent !== null
+            );
+            if (!focusables.length) return;
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (evento.shiftKey && document.activeElement === first) {
+                evento.preventDefault();
+                last.focus();
+            } else if (!evento.shiftKey && document.activeElement === last) {
+                evento.preventDefault();
+                first.focus();
+            }
+        }
+    });
+
+    document.addEventListener('click', (evento) => {
+        if (chatLauncher.getAttribute('aria-expanded') !== 'true') return;
+        const target = evento.target instanceof Node ? evento.target : null;
+        if (target && !chatWidget.contains(target)) {
             mostraChat(false);
         }
     });

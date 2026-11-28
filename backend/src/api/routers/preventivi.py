@@ -83,8 +83,10 @@ async def richiedi_preventivo(
             area_intervento,
             {
                 "Terrazzi / Balconi",
+                "Tetti / Coperture",
+                "Capannoni Industriali",
+                "Pavimenti / Palestre / Box",
                 "Tetti / Sottotetto",
-                "Fondazioni / Cantine",
                 "Altro",
             },
         ),
@@ -401,4 +403,5 @@ async def leggi_allegato(
         services.uploads,
         f"allegati/{allegato['nome_file']}",
         allegato["tipo_mime"],
+        nome_file=allegato["nome_file"],
     )

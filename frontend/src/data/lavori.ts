@@ -29,11 +29,24 @@ export interface LavoroStratigrafiaStep {
     dettaglio: string;
 }
 
+export type CategoriaLavoro =
+    | 'Coperture industriali'
+    | 'Terrazzi e lastrici'
+    | 'Pavimentazioni continue'
+    | 'Impermeabilizzazioni';
+
+export const CATEGORIE_LAVORO_VALIDE: CategoriaLavoro[] = [
+    'Coperture industriali',
+    'Terrazzi e lastrici',
+    'Pavimentazioni continue',
+    'Impermeabilizzazioni',
+];
+
 export interface LavoroProgetto {
     /** Identificativo univoco URL-safe (es. 'cantiere-2') */
     id: string;
     /** Categoria per etichetta e filtri */
-    categoria: 'Coperture industriali' | 'Terrazzi e lastrici' | 'Fondazioni e cantine' | 'Impermeabilizzazioni';
+    categoria: CategoriaLavoro;
     /** Titolo principale dell'intervento */
     titolo: string;
     /** Località o area geografica */
@@ -61,9 +74,3 @@ export interface LavoroProgetto {
     /** Uno o più video opzionali del risultato finale (caricati on-demand solo al clic) */
     videoDopo?: LavoroVideo[];
 }
-
-/**
- * Tutti i lavori sono ora gestiti e modificabili direttamente dal pannello /admin
- * (salvati su Cloudflare D1 + R2) e caricati live da /api/lavori.
- */
-export const lavoriProgetti: LavoroProgetto[] = [];
