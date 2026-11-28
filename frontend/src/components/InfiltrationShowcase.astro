@@ -70,8 +70,29 @@ const scenari = [
             </div>
         </div>
 
-        <!-- Card Principale con Carosello Orizzontale degli Scenari -->
+        <!-- Card Principale con Timeline Animata in Alto e Carosello Orizzontale degli Scenari -->
         <div class="inf-card" id="inf-showcase" data-phase="0" data-scenario="0">
+            <!-- Barra timeline interattiva a 6 fasi (in alto per rendere subito visibile l'animazione) -->
+            <div class="inf-timeline" role="tablist" aria-label="Fasi dell'animazione impermeabilizzazione">
+                {fasiTimeline.map((fase, idx) => (
+                    <button
+                        type="button"
+                        role="tab"
+                        class={`inf-step-btn ${idx === 0 ? 'is-active' : ''}`}
+                        data-step-btn={fase.id}
+                        aria-selected={idx === 0 ? 'true' : 'false'}
+                    >
+                        <span class="inf-step-meta">
+                            <span class="inf-step-num">{fase.num}</span>
+                            <span class="inf-step-label">{fase.label}</span>
+                        </span>
+                        <span class="inf-step-bar" aria-hidden="true">
+                            <span class="inf-step-fill"></span>
+                        </span>
+                    </button>
+                ))}
+            </div>
+
             <div class="inf-carousel-wrap">
                 <!-- Frecce laterali di scorrimento orizzontale tra gli esempi -->
                 <button
@@ -1384,27 +1405,6 @@ const scenari = [
                         </div>
                     </div>
                 </div>
-            </div>
-
-            <!-- Barra timeline interattiva a 6 fasi (controlla lo scenario attivo) -->
-            <div class="inf-timeline" role="tablist" aria-label="Fasi dell'animazione impermeabilizzazione">
-                {fasiTimeline.map((fase, idx) => (
-                    <button
-                        type="button"
-                        role="tab"
-                        class={`inf-step-btn ${idx === 0 ? 'is-active' : ''}`}
-                        data-step-btn={fase.id}
-                        aria-selected={idx === 0 ? 'true' : 'false'}
-                    >
-                        <span class="inf-step-bar" aria-hidden="true">
-                            <span class="inf-step-fill"></span>
-                        </span>
-                        <span class="inf-step-meta">
-                            <span class="inf-step-num">{fase.num}</span>
-                            <span class="inf-step-label">{fase.label}</span>
-                        </span>
-                    </button>
-                ))}
             </div>
         </div>
 
