@@ -55,46 +55,59 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
 }
 
 .inf-scenario-tab {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    min-height: 40px;
-    padding: 0 16px;
+    gap: 10px;
+    min-height: 50px;
+    padding: 8px 22px 8px 12px;
     border-radius: 999px;
-    border: 1px solid #D2D2D7;
+    border: 1.5px solid #D2D2D7;
     background: #F5F5F7;
-    color: #52525B;
-    font-size: 13px;
-    font-weight: 700;
+    color: #1D1D1F;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -.01em;
     cursor: pointer;
-    transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+    transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .18s ease, box-shadow .18s ease;
 }
 
 .inf-scenario-tab:hover {
     border-color: #0071E3;
     color: #0064CC;
     background: #E8F2FC;
+    transform: translateY(-1px);
 }
 
 .inf-scenario-tab.is-active {
     border-color: #0071E3;
     background: #0071E3;
     color: #FFFFFF;
+    box-shadow: 0 6px 18px rgba(0, 113, 227, 0.24);
 }
 
 .inf-scenario-tab-num {
-    font-size: 11px;
+    display: inline-grid;
+    place-items: center;
+    min-width: 28px;
+    height: 28px;
+    padding-inline: 6px;
+    border-radius: 999px;
+    background: #E8F2FC;
+    color: #0064CC;
+    font-size: 12px;
     font-weight: 800;
-    opacity: .75;
+    line-height: 1;
     font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
 }
 
 .inf-scenario-tab.is-active .inf-scenario-tab-num {
-    opacity: .95;
+    background: rgba(255, 255, 255, 0.22);
+    color: #FFFFFF;
 }
 
 .inf-scenario-tab:focus-visible,
@@ -116,13 +129,13 @@
     align-items: center;
     justify-content: center;
     gap: 7px;
-    min-height: 40px;
-    padding: 0 14px;
+    min-height: 46px;
+    padding: 0 18px;
     border-radius: 999px;
     border: 1px solid #D2D2D7;
     background: #F5F5F7;
     color: #1D1D1F;
-    font-size: 12.5px;
+    font-size: 13.5px;
     font-weight: 700;
     cursor: pointer;
     transition: border-color .18s ease, background-color .18s ease, color .18s ease;
@@ -840,20 +853,24 @@
 
     .inf-scenario-tabs {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 6px;
+        grid-template-columns: 1fr;
+        gap: 8px;
     }
 
     .inf-scenario-tab {
-        padding: 6px 8px;
-        min-height: 38px;
-        font-size: 11px;
-        justify-content: center;
-        text-align: center;
+        width: 100%;
+        padding: 10px 16px 10px 12px;
+        min-height: 50px;
+        font-size: 15px;
+        justify-content: flex-start;
+        text-align: left;
     }
 
     .inf-scenario-tab-num {
-        display: none;
+        display: inline-grid;
+        min-width: 28px;
+        height: 28px;
+        font-size: 12px;
     }
 
     .inf-controls-right {
