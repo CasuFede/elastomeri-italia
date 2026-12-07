@@ -1,18 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-    <path d="M1 50L32 6L63 50H49.5L32 25.5L14.5 50H1Z" fill="#18447c"/>
-    <path d="M4.5 48.5L32 9.5V19.5L12.5 48.5H4.5Z" fill="#318ad4"/>
-    <path d="M32 9.5L59.5 48.5H51.5L32 19.5V9.5Z" fill="#48a8ec"/>
-    <path d="M13 52L32 25.5L51 52H42L32 37.8L22 52H13Z" fill="#cbd5e1"/>
-    <path d="M16.2 50.5L32 28.5L47.8 50.5H44.2L32 33.6L19.8 50.5H16.2Z" fill="#ffffff"/>
-    <rect x="24.8" y="43.8" width="6.2" height="6.2" fill="#18447c"/>
-    <rect x="25.6" y="44.6" width="4.6" height="4.6" fill="#38bdf8"/>
-    <rect x="33" y="43.8" width="6.2" height="6.2" fill="#18447c"/>
-    <rect x="33.8" y="44.6" width="4.6" height="4.6" fill="#38bdf8"/>
-    <rect x="24.8" y="52" width="6.2" height="6.2" fill="#18447c"/>
-    <rect x="25.6" y="52.8" width="4.6" height="4.6" fill="#38bdf8"/>
-    <rect x="33" y="52" width="6.2" height="6.2" fill="#18447c"/>
-    <rect x="33.8" y="52.8" width="4.6" height="4.6" fill="#38bdf8"/>
-    <path d="M47.2 8.2C42.2 15.8 39.2 21.8 39.2 28.2A8 8 0 1 0 55.2 28.2C55.2 21.8 52.2 15.8 47.2 8.2Z" fill="#0ea5e9" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
-    <ellipse cx="45.2" cy="27.2" rx="2.4" ry="4.4" fill="#e0f2fe"/>
-    <ellipse cx="45" cy="26.8" rx="1.3" ry="2.6" fill="#ffffff"/>
+    <defs>
+        <linearGradient id="ps-disc" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#1B5698"/>
+            <stop offset="100%" stop-color="#0D2546"/>
+        </linearGradient>
+        <linearGradient id="ps-drop" x1="41" y1="12" x2="50" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#7DD3FC"/>
+            <stop offset="55%" stop-color="#0EA5E9"/>
+            <stop offset="100%" stop-color="#0284C7"/>
+        </linearGradient>
+    </defs>
+    <circle cx="32" cy="32" r="32" fill="url(#ps-disc)"/>
+    <!-- Tetto esterno azzurro brillante -->
+    <path d="M7.5 41.8L32 9.2V21.5L17.2 41.8H7.5Z" fill="#38BDF8"/>
+    <path d="M32 9.2L56.5 41.8H46.8L32 21.5V9.2Z" fill="#7DD3FC"/>
+    <!-- Tetto interno bianco ad alto contrasto -->
+    <path d="M15.4 44.6L32 22.8L48.6 44.6H41.6L32 31.8L22.4 44.6H15.4Z" fill="#FFFFFF"/>
+    <!-- Finestra 4 riquadri centrata con aria pulita sotto il tetto bianco -->
+    <rect x="26.5" y="42.2" width="4.6" height="4.6" rx="0.9" fill="#38BDF8"/>
+    <rect x="32.9" y="42.2" width="4.6" height="4.6" rx="0.9" fill="#7DD3FC"/>
+    <rect x="26.5" y="48.6" width="4.6" height="4.6" rx="0.9" fill="#38BDF8"/>
+    <rect x="32.9" y="48.6" width="4.6" height="4.6" rx="0.9" fill="#7DD3FC"/>
+    <!-- Goccia d'acqua lucida -->
+    <path d="M46.2 10.2C41.8 16.6 39.2 21.4 39.2 26.6A7.0 7.0 0 1 0 53.2 26.6C53.2 21.4 50.6 16.6 46.2 10.2Z" fill="url(#ps-drop)" stroke="#0D2546" stroke-width="2.6" stroke-linejoin="round"/>
+    <ellipse cx="44.2" cy="25.8" rx="2.1" ry="3.9" fill="#E0F2FE"/>
+    <ellipse cx="44.0" cy="25.4" rx="1.1" ry="2.2" fill="#FFFFFF"/>
 </svg>

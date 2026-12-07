@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+    <defs>
+        <linearGradient id="ps-disc" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#1B5698"/>
+            <stop offset="100%" stop-color="#0D2546"/>
+        </linearGradient>
+        <linearGradient id="ps-drop" x1="41" y1="12" x2="50" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#7DD3FC"/>
+            <stop offset="55%" stop-color="#0EA5E9"/>
+            <stop offset="100%" stop-color="#0284C7"/>
+        </linearGradient>
+    </defs>
+    <circle cx="32" cy="32" r="32" fill="url(#ps-disc)"/>
+    <!-- Tetto esterno azzurro brillante -->
+    <path d="M7.5 41.8L32 9.2V21.5L17.2 41.8H7.5Z" fill="#38BDF8"/>
+    <path d="M32 9.2L56.5 41.8H46.8L32 21.5V9.2Z" fill="#7DD3FC"/>
+    <!-- Tetto interno bianco ad alto contrasto -->
+    <path d="M15.4 44.6L32 22.8L48.6 44.6H41.6L32 31.8L22.4 44.6H15.4Z" fill="#FFFFFF"/>
+    <!-- Finestra 4 riquadri centrata con aria pulita sotto il tetto bianco -->
+    <rect x="26.5" y="42.2" width="4.6" height="4.6" rx="0.9" fill="#38BDF8"/>
+    <rect x="32.9" y="42.2" width="4.6" height="4.6" rx="0.9" fill="#7DD3FC"/>
+    <rect x="26.5" y="48.6" width="4.6" height="4.6" rx="0.9" fill="#38BDF8"/>
+    <rect x="32.9" y="48.6" width="4.6" height="4.6" rx="0.9" fill="#7DD3FC"/>
+    <!-- Goccia d'acqua lucida -->
+    <path d="M46.2 10.2C41.8 16.6 39.2 21.4 39.2 26.6A7.0 7.0 0 1 0 53.2 26.6C53.2 21.4 50.6 16.6 46.2 10.2Z" fill="url(#ps-drop)" stroke="#0D2546" stroke-width="2.6" stroke-linejoin="round"/>
+    <ellipse cx="44.2" cy="25.8" rx="2.1" ry="3.9" fill="#E0F2FE"/>
+    <ellipse cx="44.0" cy="25.4" rx="1.1" ry="2.2" fill="#FFFFFF"/>
+</svg>
