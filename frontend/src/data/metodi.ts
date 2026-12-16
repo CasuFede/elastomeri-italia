@@ -42,7 +42,7 @@ export const metodiOperativi: MetodoOperativo[] = [
         metriche: [
             { etichetta: 'Attrezzatura', valore: 'Rullo e spatola' },
             { etichetta: 'Spessore', valore: '1,5 – 2,2 mm' },
-            { etichetta: 'Pedonabile', valore: '12 – 24 ore' },
+            { etichetta: 'Pedonabile', valore: 'Dopo 24 ore' },
         ],
         puntiChiave: [
             'Controllo millimetrico su spigoli, soglie, pluviali e risvolti verticali',
@@ -131,7 +131,7 @@ export const confrontoMetodi: ConfrontoRiga[] = [
     },
     {
         criterio: 'Pedonabilità',
-        manuale: '12 – 24 ore',
+        manuale: 'Dopo 24 ore',
         spruzzoCaldo: '60 minuti',
         bituminosoRemat: '12 – 24 ore',
     },
