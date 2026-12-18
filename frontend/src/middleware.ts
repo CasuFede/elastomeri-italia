@@ -71,15 +71,15 @@ export const onRequest = defineMiddleware(async ({ request, url }, next) => {
   headers.set('Cross-Origin-Opener-Policy', 'same-origin');
   headers.set('Cross-Origin-Resource-Policy', 'same-origin');
 
-  // Content-Security-Policy (CSP) restrittiva: solo script e risorse first-party (zero unsafe-inline su script-src)
+  // Content-Security-Policy (CSP) restrittiva: first-party + Cloudflare Web Analytics (zero unsafe-inline su script-src)
   const csp = [
     "default-src 'self'",
-    "script-src 'self'",
+    "script-src 'self' https://static.cloudflareinsights.com",
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",
     "media-src 'self' blob:",
     "font-src 'self'",
-    "connect-src 'self'",
+    "connect-src 'self' https://cloudflareinsights.com",
     "frame-ancestors 'none'",
     "base-uri 'self'",
     "form-action 'self'",
