@@ -25,8 +25,7 @@ import { DATI_AZIENDA } from '../data/azienda';
             </p>
             <ul class="text-[#6E6E73] text-sm sm:text-base leading-relaxed space-y-1.5 list-disc pl-5">
                 <li><strong class="text-[#1D1D1F] font-semibold">Sede legale:</strong> {DATI_AZIENDA.sedeLegale}</li>
-                <li><strong class="text-[#1D1D1F] font-semibold">Partita IVA:</strong> {DATI_AZIENDA.partitaIva} · <strong class="text-[#1D1D1F] font-semibold">C.F. e N. Iscr. Registro Imprese ({DATI_AZIENDA.cciaa}):</strong> {DATI_AZIENDA.codiceFiscale}</li>
-                <li><strong class="text-[#1D1D1F] font-semibold">REA:</strong> {DATI_AZIENDA.rea} · <strong class="text-[#1D1D1F] font-semibold">Albo Imprese Artigiane:</strong> {DATI_AZIENDA.alboArtigiani}</li>
+                <li><strong class="text-[#1D1D1F] font-semibold">Partita IVA:</strong> {DATI_AZIENDA.partitaIva} · <strong class="text-[#1D1D1F] font-semibold">REA ({DATI_AZIENDA.cciaa}):</strong> {DATI_AZIENDA.rea}</li>
                 <li><strong class="text-[#1D1D1F] font-semibold">Email privacy:</strong> <a href={`mailto:${DATI_AZIENDA.emailPrivacy}`} class="text-[#0064CC] font-semibold hover:underline">{DATI_AZIENDA.emailPrivacy}</a> · <strong class="text-[#1D1D1F] font-semibold">PEC:</strong> <a href={`mailto:${DATI_AZIENDA.pec}`} class="text-[#0064CC] font-semibold hover:underline">{DATI_AZIENDA.pec}</a></li>
             </ul>
         </article>

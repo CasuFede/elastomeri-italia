@@ -66,7 +66,6 @@ const graph: Record<string, unknown>[] = [
         name: DATI_AZIENDA.brand,
         legalName: DATI_AZIENDA.ragioneSociale,
         vatID: `IT${DATI_AZIENDA.partitaIva}`,
-        taxID: DATI_AZIENDA.codiceFiscale,
         url: `${SITE_ORIGIN}/`,
         logo: `${SITE_ORIGIN}/logo-poliurea-system.png`,
         image: `${SITE_ORIGIN}/images/hero-capannone-poliurea-bianca.jpg`,
@@ -286,24 +285,11 @@ const structuredData = {
             </div>
             <div class="footer-bottom border-t border-[#2A344B]">
                 <div class="footer-bottom-inner">
-                    <div class="footer-bottom-row">
-                        <span>© {new Date().getFullYear()} {DATI_AZIENDA.brand} — {DATI_AZIENDA.ragioneSociale}</span>
-                        <span class="footer-bottom-sep" aria-hidden="true">·</span>
-                        <span>P.IVA {DATI_AZIENDA.partitaIva}</span>
-                        <span class="footer-bottom-sep" aria-hidden="true">·</span>
-                        <span>C.F. {DATI_AZIENDA.codiceFiscale}</span>
-                        <span class="footer-bottom-sep" aria-hidden="true">·</span>
-                        <span>REA {DATI_AZIENDA.rea}</span>
-                    </div>
-                    <div class="footer-bottom-row footer-bottom-row--secondary">
-                        <span>Sede legale: {DATI_AZIENDA.sedeLegale}</span>
-                        <span class="footer-bottom-sep" aria-hidden="true">·</span>
-                        <span>Albo Imprese Artigiane {DATI_AZIENDA.alboArtigiani}</span>
-                        <span class="footer-bottom-sep" aria-hidden="true">·</span>
-                        <span>PEC: <a href={`mailto:${DATI_AZIENDA.pec}`}>{DATI_AZIENDA.pec}</a></span>
-                        <span class="footer-bottom-sep" aria-hidden="true">·</span>
-                        <a href="/privacy">Informativa privacy &amp; cookie</a>
-                    </div>
+                    <span>© {new Date().getFullYear()} {DATI_AZIENDA.brand} — {DATI_AZIENDA.ragioneSociale}</span>
+                    <span class="footer-bottom-sep" aria-hidden="true">·</span>
+                    <span>P.IVA {DATI_AZIENDA.partitaIva}</span>
+                    <span class="footer-bottom-sep" aria-hidden="true">·</span>
+                    <a href="/privacy">Privacy &amp; Cookie</a>
                 </div>
             </div>
         </footer>
