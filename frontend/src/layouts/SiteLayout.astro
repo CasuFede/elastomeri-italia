@@ -2,6 +2,7 @@
 import '@fontsource-variable/inter';
 import '../styles/global.css';
 import ChatWidget from '../components/ChatWidget.astro';
+import { DATI_AZIENDA } from '../data/azienda';
 
 interface BreadcrumbItem {
     name: string;
@@ -62,18 +63,23 @@ const graph: Record<string, unknown>[] = [
     {
         '@type': ['HomeAndConstructionBusiness', 'Organization'],
         '@id': `${SITE_ORIGIN}/#business`,
-        name: 'Poliurea System',
+        name: DATI_AZIENDA.brand,
+        legalName: DATI_AZIENDA.ragioneSociale,
+        vatID: `IT${DATI_AZIENDA.partitaIva}`,
+        taxID: DATI_AZIENDA.codiceFiscale,
         url: `${SITE_ORIGIN}/`,
         logo: `${SITE_ORIGIN}/logo-poliurea-system.png`,
         image: `${SITE_ORIGIN}/images/hero-capannone-poliurea-bianca.jpg`,
-        email: 'info@poliureasystem.it',
+        email: DATI_AZIENDA.emailInfo,
         telephone: '+393441366523',
         description:
             'Impermeabilizzazioni in poliurea pura a spruzzo senza demolizioni per terrazzi, balconi, tetti, capannoni industriali e pavimentazioni continue a Genova e in Liguria.',
         address: {
             '@type': 'PostalAddress',
-            addressLocality: 'Genova',
-            addressRegion: 'Liguria',
+            streetAddress: DATI_AZIENDA.sedeVia,
+            postalCode: DATI_AZIENDA.sedeCap,
+            addressLocality: DATI_AZIENDA.sedeComune,
+            addressRegion: DATI_AZIENDA.sedeProvincia,
             addressCountry: 'IT',
         },
         areaServed: [
@@ -270,7 +276,7 @@ const structuredData = {
                     <a href="tel:+393484052908">Alessandro · +39 348 405 2908</a>
                     <a href="mailto:info@poliureasystem.it">info@poliureasystem.it</a>
                     <a href="/area-clienti">Area clienti</a>
-                    <a href="/privacy">Informativa privacy</a>
+                    <a href="/privacy">Privacy &amp; Cookie</a>
                 </div>
                 <div class="footer-contact">
                     <span class="footer-caption">HAI UN PROBLEMA DI INFILTRAZIONI?</span>
@@ -280,9 +286,24 @@ const structuredData = {
             </div>
             <div class="footer-bottom border-t border-[#2A344B]">
                 <div class="footer-bottom-inner">
-                    <span>© {new Date().getFullYear()} Poliurea System · Genova e Liguria</span>
-                    <span class="footer-bottom-sep" aria-hidden="true">·</span>
-                    <span>Protezione progettata intorno al tuo edificio.</span>
+                    <div class="footer-bottom-row">
+                        <span>© {new Date().getFullYear()} {DATI_AZIENDA.brand} — {DATI_AZIENDA.ragioneSociale}</span>
+                        <span class="footer-bottom-sep" aria-hidden="true">·</span>
+                        <span>P.IVA {DATI_AZIENDA.partitaIva}</span>
+                        <span class="footer-bottom-sep" aria-hidden="true">·</span>
+                        <span>C.F. {DATI_AZIENDA.codiceFiscale}</span>
+                        <span class="footer-bottom-sep" aria-hidden="true">·</span>
+                        <span>REA {DATI_AZIENDA.rea}</span>
+                    </div>
+                    <div class="footer-bottom-row footer-bottom-row--secondary">
+                        <span>Sede legale: {DATI_AZIENDA.sedeLegale}</span>
+                        <span class="footer-bottom-sep" aria-hidden="true">·</span>
+                        <span>Albo Imprese Artigiane {DATI_AZIENDA.alboArtigiani}</span>
+                        <span class="footer-bottom-sep" aria-hidden="true">·</span>
+                        <span>PEC: <a href={`mailto:${DATI_AZIENDA.pec}`}>{DATI_AZIENDA.pec}</a></span>
+                        <span class="footer-bottom-sep" aria-hidden="true">·</span>
+                        <a href="/privacy">Informativa privacy &amp; cookie</a>
+                    </div>
                 </div>
             </div>
         </footer>
