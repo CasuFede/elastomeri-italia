@@ -63,13 +63,17 @@ export const onRequest = defineMiddleware(async ({ request, url }, next) => {
 
   const headers = new Headers(response.headers);
 
+  const isPublicLavoriMedia =
+    (request.method === 'GET' || request.method === 'HEAD') &&
+    /^\/api\/lavori\/\d+\/media\/\d+(?:\/poster)?$/.test(url.pathname);
+
   // Security Headers
   headers.set('X-Frame-Options', 'DENY');
   headers.set('X-Content-Type-Options', 'nosniff');
   headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
   headers.set('Cross-Origin-Opener-Policy', 'same-origin');
-  headers.set('Cross-Origin-Resource-Policy', 'same-origin');
+  headers.set('Cross-Origin-Resource-Policy', isPublicLavoriMedia ? 'cross-origin' : 'same-origin');
 
   // Content-Security-Policy (CSP) restrittiva: first-party + Cloudflare Web Analytics (zero unsafe-inline su script-src)
   const csp = [
@@ -86,7 +90,7 @@ export const onRequest = defineMiddleware(async ({ request, url }, next) => {
   ].join('; ');
   headers.set('Content-Security-Policy', csp);
 
-  // Evita caching locale/condiviso e indicizzazione su rotte riservate, API e 404
+  // Evita caching locale/condiviso e indicizzazione su rotte riservate, API (esclusi media pubblici lavori) e 404
   const isPrivateRoute =
     url.pathname === '/admin' ||
     url.pathname.startsWith('/admin/') ||
@@ -94,7 +98,7 @@ export const onRequest = defineMiddleware(async ({ request, url }, next) => {
     url.pathname.startsWith('/area-clienti/') ||
     url.pathname === '/accesso-preventivi' ||
     url.pathname === '/api' ||
-    url.pathname.startsWith('/api/');
+    (url.pathname.startsWith('/api/') && !isPublicLavoriMedia);
   if (isPrivateRoute) {
     headers.set('X-Robots-Tag', 'noindex, nofollow');
     if (
